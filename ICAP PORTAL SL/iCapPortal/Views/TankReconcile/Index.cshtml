@@ -1,0 +1,285 @@
+﻿
+@{
+    ViewBag.Title = "Tank Reconcile";
+}
+
+@model DomainLayer.ViewModels.TankReconcileViewModel
+
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+                <button type="button" id="btnPostInventoryCount" class="btn btn-block btn-success btn-lg">Post Inventory Count</button>
+            </div>
+            <div class="col-md-2"></div>
+        </div>
+    </div>
+
+    <br />
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box">
+                <div class="box box-solid" id="head-pane">
+                    <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                        <div class="col-md-6">
+                            <i class="fa fa-file" style="color:white"></i>
+                            <h1 class="box-title" style="color:white;">
+                                Tank Reconcile
+                            </h1>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">
+                                <i class="fa fa-calendar"></i>
+                            </div>
+                            @Html.TextBoxFor(x => x.DateRange, new { @class = "form-control", id = "DateRange" })
+                        </div>
+                    </div>
+                    <div id="tankpane">
+                        <div class="box-body">
+                            <div id="meterpane">
+                                <div id="tanks_wrapper" class="dataTables_wrapper form-inline dt-bootstrap no-footer">
+
+                                    <table id="tblTankss" class="dataTable table table-hover w-100 table-bordered table-striped table-responsive">
+                                        <thead>
+                                            <tr>
+                                                <th hidden>Id</th>
+                                                <th>Store</th>
+                                                <th>Personnel</th>
+                                                <th>Tank</th>
+                                                <th>Inventory Date</th>
+                                                <th>Tank Level(Before)</th>
+                                                <th>Proof(Before)</th>
+                                                <th>Inventory Date</th>
+                                                <th>Tank Level(After)</th>
+                                                <th>Proof(After)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.Tanks)
+                                            {
+                                                <tr>
+                                                    <td hidden>@item.Id</td>
+                                                    <td>@item.Store</td>
+                                                    <td>@item.Personnel</td>
+                                                    <td>@item.Tank</td>
+                                                    <td>@item.LastCheckedDate</td>
+                                                    <td>@item.CurrentLevel</td>
+
+                                                    <td style="text-align:center">
+                                                        <button title="Gas Tank Image" type="button" data-id="@item.Id" data-image="@item.AttachmentGasTank" class="btn btn-info" data-target="#reference-modal" data-toggle="modal"><i class=" fa fa-file"></i></button>
+                                                        <button title="Acknowledgement Receipt" type="button" data-signatureid="@item.Id" data-acknowledgement="@item.AttachmentAcknowledgement" class="btn btn-info" data-target="#reference2-modal" data-toggle="modal"><i class=" fa fa-pencil"></i></button>
+                                                        <input type="hidden" id="item-data"
+                                                               data-id="@item.Id"
+                                                               data-store="@item.Store"
+                                                               data-lastcheckeddate="@item.LastCheckedDate"
+                                                               data-personnel="@item.Personnel"
+                                                               data-tank="@item.Tank"
+                                                               data-currentlevel="@item.CurrentLevel" />
+                                                    </td>
+
+                                                    <td>@item.LastCheckedDateAfter</td>
+                                                    <td>@item.CurrentLevelAfter</td>
+                                                    <td style="text-align:center">
+                                                        <button title="Gas Tank Image" type="button" data-id="@item.IdAfter" data-image="@item.AttachmentGasTankAfter" class="btn btn-info" data-target="#reference-modal" data-toggle="modal"><i class=" fa fa-file"></i></button>
+                                                        <button title="Acknowledgement Receipt" type="button" data-signatureid="@item.IdAfter" data-acknowledgement="@item.AttachmentAcknowledgementAfter" class="btn btn-info" data-target="#reference2-modal" data-toggle="modal"><i class=" fa fa-pencil"></i></button>
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</section>
+<div class="container">
+    <div class="row">
+        <div id="reference-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 class="modal-title">Gas Tank</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+
+                                <div class="col-lg-12">
+                                    <div class="col-md-12">
+                                        <img id="gasImage" src="" style="width:inherit; height:inherit;" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="reference2-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 class="modal-title">Acknowledgement Receipt</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col-md-12">
+                                        <img id="gasSignature" src="" style="width:inherit; height:inherit;" />
+                                    </div><br />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script>
+
+
+
+        $(document).ready(function () {
+
+            $('#DateRange').daterangepicker({
+            });
+            var tblTanks = $('#tblTankss').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']],
+                'paging': true,
+                'lengthChange': true,
+                'searching': true,
+                'ordering': true,
+                'info': true,
+            });
+            $(document).on('click', 'button[data-id]', function (e) {
+                var attachment = $(this).data('image')
+
+                $('#gasImage').attr("src", attachment);
+            });
+
+            $(document).on('click', 'button[data-signatureid]', function (e) {
+
+                var acknowledgement = $(this).data('acknowledgement')
+
+                $('#gasSignature').attr("src", acknowledgement);
+            });
+
+            $(document).on('click', 'button[data-docentry]', function (e) {
+                $('#reference-modal').modal('show');
+                var id = $(this).data('docentry');
+                console.log(id);
+            });
+            $(document).on('change', '#DateRange', function (e) {
+                tblTanks.clear();
+                var date = $(this).val();
+                $('#preloader-modal').modal('toggle');
+                console.log(date);
+                $.post('/TankReconcile/GetLogsWithDateRange', { DateRange: date }).done(result => {
+                    for (var x in result.Tanks) {
+                        tblTanks.row.add([
+                            result.Tanks[x].Id,
+                            result.Tanks[x].Store,
+                            result.Tanks[x].Personnel,
+                            result.Tanks[x].Tank,
+                            result.Tanks[x].LastCheckedDate,
+                            result.Tanks[x].CurrentLevel,
+                            '<td style="text-align:center">' +
+                            '<button title="Gas Tank Image" type="button" data-id="' + result.Tanks[x].Id + '" data-image="' + result.Tanks[x].AttachmentGasTank + '" class="btn btn-info" data-target="#reference-modal" data-toggle="modal"><i class=" fa fa-file"></i></button>' +
+                            '<button title="Acknowledgement Receipt" type="button" data-signatureid="' + result.Tanks[x].Id + '" data-acknowledgement="' + result.Tanks[x].AttachmentAcknowledgement + '" class="btn btn-info" data-target="#reference2-modal" data-toggle="modal"><i class=" fa fa-pencil"></i></button>' +
+                            '<input type="hidden" id="item-data"' +
+                            'data-id="' + result.Tanks[x].Id + '"' +
+                            'data-store="' + result.Tanks[x].Store + '"' +
+                            'data-lastcheckeddate ="' + result.Tanks[x].LastCheckedDate + '"' +
+                            'data-personnel="' + result.Tanks[x].Personnel + '"' +
+                            'data-tank="' + result.Tanks[x].Tank + '"' +
+                            'data-currentlevel="' + result.Tanks[x].CurrentLevel + '"/>' +
+                            '</td>',
+                            result.Tanks[x].LastCheckedDateAfter,
+                            result.Tanks[x].CurrentLevelAfter,
+                            '<td style="text-align:center">' +
+                            '<button title="Gas Tank Image" type="button" data-id="' + result.Tanks[x].IdAfter + '" data-image="' + result.Tanks[x].AttachmentGasTankAfter + '" class="btn btn-info" data-target="#reference-modal" data-toggle="modal"><i class=" fa fa-file"></i></button>' +
+                            '<button title="Acknowledgement Receipt" type="button" data-signatureid="' + result.Tanks[x].IdAfter + '" data-acknowledgement="' + result.Tanks[x].AttachmentAcknowledgementAfter + '" class="btn btn-info" data-target="#reference2-modal" data-toggle="modal"><i class=" fa fa-pencil"></i></button>' +
+                            '</td>',
+                        ]).draw(false);
+                    }
+                    $('#preloader-modal').modal('hide');
+                });
+            });
+
+
+            //POSTING TO INVENTORY COUNT SAP MODULE
+            $(document).on('click', '#btnPostInventoryCount', function () {
+
+                tblData = [];
+                tblTanks.rows().every(function (index, element) {
+                    var node = $(this.node());
+                    var row = node.find('#item-data');
+                    tblData.push({
+                        Id: row.data('id'),
+                        Store: row.data('store'),
+                        LastCheckedDate: row.data('lastcheckeddate'),
+                        Personnel: row.data('personnel'),
+                        Tank: row.data('tank'),
+                        CurrentLevel: row.data('currentlevel'),
+                    });
+                });
+
+
+                console.log(tblData);
+                $.post('/TankReconcile/PostInventoryCount', { Tanks: tblData })
+                    .done(result => {
+                        if (!result.includes("Error")) {
+                            toast_success({ title: 'Success! Inventory Count Posted Successfully.' });
+                            setTimeout(location.reload.bind(location), 1500);
+                        }
+                        else {
+                            toast_error({
+                                title: 'Action Failed ' + result
+                            });
+                        }
+                    })
+            });
+
+
+
+
+
+
+
+
+
+
+        });
+
+
+
+
+
+    </script>
+}

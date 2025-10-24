@@ -1,0 +1,424 @@
+﻿@{
+    ViewBag.Title = "User Management";
+}
+@model DomainLayer.ViewModels.UserManagementViewModel
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-solid">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-users" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            User Management
+                        </h1>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-default btn-sm btn-round pull-right" style="color:#273643; background-color:white" type="button" id="btn-add-user">
+                            <i class="glyphicon glyphicon-plus"></i>
+                            Add User
+                        </button>
+                    </div>
+
+                </div>
+                <div class="box-body">
+                    <ul class="nav nav-tabs" id="mytab" role="tablist">
+                        <li class="nav-item active">
+                            <a class="nav-link active" id="active-tab" data-toggle="tab" href="#active" role="tab"
+                               aria-controls="active" aria-selected="true">Active</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="inactive-tab" data-toggle="tab" href="#inactive" role="tab"
+                               aria-controls="inactive" aria-selected="false">Inactive</a>
+                        </li>
+                    </ul>
+                    <br />
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="active">
+                            <table id="order-listing" class="dataTable table table-hover w-100 table-bordered table-striped table-responsive">
+                                <thead>
+                                    <tr>
+                                        <th hidden>UserId</th>
+                                        <th>User Type</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Date Created</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in Model.userAccounts.Where(x => x.isActive == "Y"))
+                                    {
+                                        <tr>
+                                            <td hidden>@user.Id</td>
+                                            <td>@user.UserType</td>
+                                            <td>@user.UserName</td>
+                                            <td>@user.Email</td>
+                                            <td>@user.CreateDate</td>
+                                            <td style="text-align:center">
+                                                <button type="button" class="btn btn-info" data-getuserid="@user.Id"><i class=" fa fa-eye"></i></button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane" id="inactive">
+                            <table id="order-listing2" class="dataTable table table-hover w-100 table-bordered table-striped table-responsive">
+                                <thead>
+                                    <tr>
+                                        <th hidden>UserId</th>
+                                        <th>User Type</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Date Created</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in Model.userAccounts.Where(x => x.isActive == "N"))
+                                    {
+                                        <tr>
+                                            <td hidden>@user.Id</td>
+                                            <td>@user.UserType</td>
+                                            <td>@user.UserName</td>
+                                            <td>@user.Email</td>
+                                            <td>@user.CreateDate</td>
+                                            <td style="text-align:center">
+                                                <button type="button" class="btn btn-info" data-getuserid="@user.Id"><i class=" fa fa-eye"></i></button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="user-account-details" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel-2" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                        <h3 class="modal-title">User Account Details</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div id="accountpane">
+                            <form class="forms-sample">
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblfname">First Name</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="fname">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblmname">Middle Name</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="mname">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lbllname">Last Name</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="lname">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblemail">Email</label>
+                                    <div class="col-sm-9">
+                                        <input type="email" class="form-control" id="email">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblmobileno">Mobile No.</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="mobileno" onkeypress="return isNumber(event)">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lbl_usertype">User Type</label>
+                                    <div class="col-sm-9">
+                                        <select class="form-control select2" id="u_usertype">
+                                            @foreach (var item in Model.userTypes)
+                                            {
+                                                <option value="@item.Code">@item.Name</option>
+                                            }
+                                        </select>
+                                       @* <input type="text" class="form-control" id="u_usertype">*@
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblusername">Username</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="username">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblpword">Password</label>
+                                    <div class="col-sm-9">
+                                        <input type="password" class="form-control" id="pword">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label" id="lblpword2">Confirm Password</label>
+                                    <div class="col-sm-9">
+                                        <input type="password" class="form-control" id="pword2">
+                                    </div>
+                                </div>
+                                <div class="form-check form-check-flat form-check-primary">
+                                    <label class="form-check-label" id="lbliCAP">
+                                        <input disabled type="checkbox" class="form-check-input" id="iCAP">  iCAPTURE User
+                                    </label>
+                                </div><br />
+                                <div class="form-check form-check-flat form-check-primary">
+                                    <label class="form-check-label" id="lblisactive">
+                                        <input disabled type="checkbox" class="form-check-input" id="isActive">  Active User
+                                    </label>
+                                </div><br />
+                                <div class="row">
+                                    <button id="btncancel" type="button" class="btn btn-light pull-right" data-dismiss="modal">Cancel</button>
+                                    <button id="btnsave" type="button" data-empid="" class="btn btn-info pull-right">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts{
+
+
+    <script>
+
+        function isNumber(evt) {
+            evt = (evt) ? evt : window.event;
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
+            }
+            return true;
+        }
+
+        $(document).ready(function () {
+            var rowlist = $('#order-listing').DataTable({
+                'search': true,
+                'paging': true,
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+            var rowdetails = $('#order-listing2').DataTable({
+                'search': true,
+                'paging': true,
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+            $(document).on('click', 'button[data-getuserid]', function (e) {
+                var userId = $(this).data('getuserid');
+                console.log(userId);
+                $('#user-account-details').on('hidden.bs.modal', function (e) {
+                    $(this)
+                        .find("input,textarea,select,table")
+                        .val('')
+                        .end()
+                        .find("input[type=checkbox], input[type=radio]")
+                        .prop("checked", "")
+                        .end();
+                });
+                $('#fname').attr("readonly", true);
+                $('#mname').attr("readonly", true);
+                $('#lname').attr("readonly", true);
+                $('#email').attr("readonly", true);;
+                $('#username').attr("readonly", true);
+                $('#mobileno').attr("readonly", true);
+                $('#u_usertype').attr("readonly", true);
+                $('#btnsave').text("Update");
+
+
+                $.post('/UserManagement/FindUser', { userID: userId }).done(result => {
+
+                    if (result.userAccountDetails != null) {
+                        console.log(result.userAccountDetails.Mobile);
+                        $('#fname').val(result.userAccountDetails.FirstName);
+                        $('#mname').val(result.userAccountDetails.MiddleName);
+                        $('#lname').val(result.userAccountDetails.LastName);
+                        $('#email').val(result.userAccountDetails.Email);
+                        $('#username').val(result.userAccountDetails.UserName);
+                        $('#pword').val(result.userAccountDetails.Password);
+                        $('#mobileno').val(result.userAccountDetails.Mobile);
+                        $('#btnsave').data("empid", result.userAccountDetails.Id);
+                        $('#u_usertype').val(result.userAccountDetails.Position);
+
+                        if (result.userAccountDetails.isActive == "Y") {
+                            $('#isActive').prop("checked", true);
+                        }
+                        if (result.userAccountDetails.iCAP == "Y") {
+                            $('#iCAP').prop("checked", true);
+                        }
+                    }
+                    //$('#u_usertype').hide();
+                    //$('#lbl_usertype').hide();
+                    $('#lblpword').hide();
+                    $('#lblpword2').hide();
+                    $('#pword').hide();
+                    $('#pword2').hide();
+                    $('#user-account-details').modal('show');
+                });
+            });
+
+            $("#btnsave").click(function () {
+                var btn = $("#btnsave").text();
+                console.log($("#btnsave").data("empid"));
+                if (btn == "Update") {
+                    $('#fname').attr("readonly", false);
+                    $('#mname').attr("readonly", false);
+                    $('#lname').attr("readonly", false);
+                    $('#email').attr("readonly", false);;
+                    $('#username').attr("readonly", false);
+                    $('#mobileno').attr("readonly", false);
+                    $('#isActive').attr("readonly", false);
+                    $('#u_usertype').attr("readonly", false);
+                    $('#btnsave').text("Save");
+                    //$('#u_usertype').hide();
+                    //$('#lbl_usertype').hide();
+                    $('#lblpword').show();
+                    $('#lblpword2').show();
+                    $('#pword').show();
+                    $('#pword').val("");
+                    $('#pword2').show();
+                    $('#iCAP').prop("disabled", false);
+                    $('#isActive').prop("disabled", false);
+                } else if (btn == "Add") {
+                    var fname = $('#fname').val();
+                    var mname = $('#mname').val();
+                    var lname = $('#lname').val();
+                    var email = $('#email').val();
+                    var usercode = $('#username').val();
+                    var mobileno = $('#mobileno').val();
+                    var pword = $('#pword').val();
+                    var pword2 = $('#pword2').val();
+                    var isActive = $('#isActive').is(':checked');
+                    var iCAP = $('#iCAP').is(':checked');
+                    var position = $('#u_usertype').val();
+                    console.log(iCAP, isActive);
+
+                    if (pword != pword2) {
+                        toast_error({ title: 'Password do not match' });
+                    } else if (pword == "") {
+                        toast_error({ title: 'Please enter your password' });
+                    }
+                    else {
+                        swal_question("Are you sure you want to add user?").then(function (result) {
+                            $('#preloader-modal').modal('toggle');
+
+                            if (result.value) {
+                                $.post('/UserManagement/CreateUser',
+                                    {
+                                        Id: id,
+                                        FirstName: fname,
+                                        MiddleName: mname,
+                                        LastName: lname,
+                                        Email: email,
+                                        UserName: usercode,
+                                        Mobile: mobileno,
+                                        Password: pword,
+                                        isActive: isActive,
+                                        iCAP: iCAP,
+                                        position : position
+                                    }).done(result => {
+                                        if (!result.includes("Error")) {
+                                            toast_success({ title: 'Success! User successfully added!' });
+                                            setTimeout(location.reload.bind(location), 1500);
+                                        }
+                                        else {
+                                            toast_error({
+                                                title: 'Action Failed ' + result + ''
+                                            });
+                                        }
+                                    })
+                            } else {
+                                toast_error({ title: 'Action cancelled' });
+                            }
+                        });
+                    }
+
+                }
+                else {
+                    var fname = $('#fname').val();
+                    var mname = $('#mname').val();
+                    var lname = $('#lname').val();
+                    var email = $('#email').val();
+                    var usercode = $('#username').val();
+                    var password = $('#pword').val();
+                    var password2 = $('#pword2').val();
+                    var mobileno = $('#mobileno').val();
+                    var id = $('#btnsave').data("empid");
+                    var isActive = $('#isActive').is(':checked');
+                    var iCAP = $('#iCAP').is(':checked');
+                    var position = $('#u_usertype').val();
+
+                    if (password != password2) {
+                        toast_error({ title: 'Password do not match' });
+                    } else if (password == "") {
+                        toast_error({ title: 'Please enter your password' });
+                    } else {
+                        swal_question("Do you want to proceed update?"
+                        ).then(function (result) {
+                            if (result.value) {
+                                $.post('/UserManagement/UpdateUserAccount',
+                                    {
+                                        Id: id,
+                                        FirstName: fname,
+                                        MiddleName: mname,
+                                        LastName: lname,
+                                        Email: email,
+                                        UserName: usercode,
+                                        Password: password,
+                                        Mobile: mobileno,
+                                        isActive: isActive,
+                                        iCAP: iCAP,
+                                        position: position
+                                    }).done(result => {
+                                        if (!result.includes("Error")) {
+                                            toast_success({ title: 'Success! Account successfully updated!' });
+                                            setTimeout(location.reload.bind(location), 1500);
+                                        }
+                                        else {
+                                            toast_error({
+                                                title: 'Action Failed ' + result + ''
+                                            });
+                                        }
+                                    })
+                            } else {
+                                toast_error({ title: 'Action cancelled' });
+                            }
+                        });
+                    }
+                }
+            });
+
+            $(document).on('click', '#btn-add-user', function () {
+                $('#fname').attr("readonly", false);
+                $('#mname').attr("readonly", false);
+                $('#lname').attr("readonly", false);
+                $('#email').attr("readonly", false);;
+                $('#username').attr("readonly", false);
+                $('#mobileno').attr("readonly", false);
+                $('#u_usertype').attr("readonly", false);
+                $('#btnsave').text("Add");
+
+                $('#lblpword').show();
+                $('#lblpword2').show();
+                $('#pword').show();
+                $('#pword2').show();
+
+                $('#user-account-details').modal('show');
+            });
+        });
+    </script>
+}

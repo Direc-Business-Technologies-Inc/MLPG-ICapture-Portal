@@ -1,0 +1,179 @@
+﻿@model DomainLayer.ViewModels.TruckMeterMonitoringViewModel
+@{
+    ViewBag.Title = "Truck Meter Monitoring";
+}
+
+
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-solid" id="head-pane">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-file" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Purchasing Logs
+                        </h1>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="container-fluid-full">
+                    <div id="tankpane">
+                        <div class="row">
+                            <br />
+                            <div class="box-body">
+                                <div class="row col-md-12">
+                                    <div id="meterpane">
+                                        <div class="col-md-12">
+                                            <table id="tanks" class="dataTable table table-hover w-100 table-bordered table-striped table-responsive">
+                                                <thead>
+                                                    <tr>
+                                                        <th hidden>Id</th>
+                                                        <th>Store</th>
+                                                        <th>Personnel</th>
+                                                        <th>Tank</th>
+                                                        <th>Captured Date</th>
+                                                        <th>Tank Level (Before)</th>
+                                                        <th>Proof(Before)</th>
+                                                        <th>Captured Date</th>
+                                                        <th>Tank Level (After)</th>
+                                                        <th>Proof(After)</th>
+                                                        <th>Consumption</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.TruckMeters)
+                                                    {
+                                                    <tr>
+                                                        <td hidden>@item.Id</td>
+                                                        <td>@item.Store</td>
+                                                        <td>@item.Personnel</td>
+                                                        <td>@item.Tank</td>
+                                                        <td>@item.LastCheckedDate</td>
+                                                        <td>@item.CurrentLevel</td>
+                                                        @*<td>@item.Pressure</td>
+        <td>@item.Temperature</td>*@
+                                                        <td style="text-align:center">
+                                                            <button title="Truck Meter Image" type="button" data-id="@item.Id" data-image="@item.AttachmentTruckMeter" class="btn btn-info" data-target="#reference-modal" data-toggle="modal"><i class=" fa fa-file"></i></button>
+                                                            <button title="Acknowledgement Receipt" type="button" data-signatureid="@item.Id" data-acknowledgement="@item.AttachmentAcknowledgement" class="btn btn-info" data-target="#reference2-modal" data-toggle="modal"><i class=" fa fa-pencil"></i></button>
+                                                            @*<button type="button" class="btn btn-success" data-dochistory="@item.CardCode"><i class=" fa fa-list"></i></button>*@
+                                                        </td>
+
+                                                        <td>@item.LastCheckedDateAfter</td>
+                                                        <td>@item.CurrentLevelAfter</td>
+                                                        @*<td>@item.Pressure</td>
+        <td>@item.Temperature</td>*@
+                                                        <td style="text-align:center">
+                                                            <button title="Truck Meter Image" type="button" data-id="@item.IdAfter" data-image="@item.AttachmentTruckMeterAfter" class="btn btn-info" data-target="#reference-modal" data-toggle="modal"><i class=" fa fa-file"></i></button>
+                                                            <button title="Acknowledgement Receipt" type="button" data-signatureid="@item.IdAfter" data-acknowledgement="@item.AttachmentAcknowledgementAfter" class="btn btn-info" data-target="#reference2-modal" data-toggle="modal"><i class=" fa fa-pencil"></i></button>
+                                                            @*<button type="button" class="btn btn-success" data-dochistory="@item.CardCode"><i class=" fa fa-list"></i></button>*@
+                                                        </td>
+                                                        @{var consumption = string.IsNullOrEmpty(item.CurrentLevelAfter) ? 0 : Convert.ToDouble(item.CurrentLevelAfter); }
+                                                        <td>@Math.Abs(Convert.ToDouble(item.CurrentLevel) - consumption)</td>
+                                                        @*<td>@item.Consumption</td>*@
+                                                    </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="container">
+    <div class="row">
+        <div id="reference-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 class="modal-title">Truck Meter</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <Center>
+                                    <div class="col-lg-12">
+                                        <div class="col-md-12">
+                                            <img id="gasImage" src="" style="width: inherit; height: 500px;" />
+                                        </div>
+                                    </div>
+                                </Center>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="reference2-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 class="modal-title">Acknowledgement Receipt</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <Center>
+                                        <div class="col-md-12">
+                                            <img id="gasSignature" src="" style="width: inherit; height: 500px; " />
+                                        </div><br />
+                                    </Center>
+                                 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+
+        $(document).ready(function () {
+            var meterlist = $('#tanks').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+
+            $(document).on('click', 'button[data-id]', function (e) {
+                var attachment = $(this).data('image')
+
+                $('#gasImage').attr("src", attachment);
+            });
+
+            $(document).on('click', 'button[data-signatureid]', function (e) {
+
+                var acknowledgement = $(this).data('acknowledgement')
+
+                $('#gasSignature').attr("src", acknowledgement);
+            });
+
+            $(document).on('click', 'button[data-docentry]', function (e) {
+                $('#reference-modal').modal('show');
+                var id = $(this).data('docentry');
+                console.log(id);
+
+
+
+
+            });
+        });
+
+    </script>
+}

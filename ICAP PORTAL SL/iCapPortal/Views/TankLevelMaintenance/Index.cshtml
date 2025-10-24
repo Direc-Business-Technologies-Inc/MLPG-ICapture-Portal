@@ -1,0 +1,249 @@
+﻿@{
+    ViewBag.Title = "Tank Level Maintenance";
+}
+@model DomainLayer.ViewModels.TankLevelMaintenanceViewModel
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-solid">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-bar-chart-o" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Tank Level Maintenance
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        <br />
+                        <div id="bp-pane" hidden>
+                            <div class="col-md-12">
+                                <table id="bp-listing" class="dataTable table table-hover w-100 table-bordered table-striped table-responsive">
+                                    <thead>
+                                        <tr>
+                                            <th hidden>CardCode</th>
+                                            <th>Store</th>
+                                            <th>Tank</th>
+                                            <th>Min. Tank Level %</th>
+                                            <th>Max Tank Level %</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var bp in Model.AddonBPs)
+                                        {
+                                            <tr>
+                                                <td hidden>@bp.CardCode</td>
+                                                <td>@bp.CardName</td>
+                                                <td>@bp.CardCode</td>
+                                                <td>@bp.MinPressure</td>
+                                                <td>@bp.MaxPressure</td>
+                                                <td style="text-align:center">
+                                                    <button id="btnget" type="button" class="btn btn-info" data-docentry="@bp.DocEntry" data-bpcode="@bp.CardCode" data-minimum="@bp.MinPressure" data-maximum="@bp.MaxPressure"><i class=" fa fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="details-pane">
+
+
+                            <div class="col-md-12">
+
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label class="col-sm-6 control-label">MINIMUM TANK LEVEL</label>
+                                        <div class="col-sm-3">
+                                            <input type="number" class="form-control" value="20" id="mintl">
+                                        </div>
+                                    </div><br /><br />
+                                    <div class="form-group">
+                                        <label class="col-sm-6 control-label">MAXIMUM TANK LEVEL</label>
+                                        <div class="col-sm-3">
+                                            <input type="number" class="form-control" value="80" id="maxtl">
+                                        </div>
+                                    </div><br />
+                                </div>
+
+                                <div class="col-md-7">
+                                    <div class="form-group">
+                                        <input type="range" min="0" max="100" value="20" class="slider" id="minrange">
+                                    </div><br /><br />
+                                    <div class="form-group">
+                                        <input type="range" min="0" max="100" value="80" class="slider" id="maxrange">
+                                    </div><br />
+                                </div><br /><br />
+
+                            </div>
+
+
+
+
+                            <div class="col-md-12" hidden>
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label class="col-sm-4 control-label">CURRENT MINIMUM TANK LEVEL:</label>  <label id="lblmin" class="col-sm-2 control-label"></label>
+
+                                    </div><br /><br />
+                                    <div class="form-group">
+                                        <label class="col-sm-4 control-label">CURRENT MAXIMUM TANK LEVEL:</label>  <label id="lblmax" class="col-sm-2 control-label"></label>
+
+                                    </div><br />
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                @*<button id="btncancel" type="button" class="btn btn-grey pull-right">Close</button>*@
+                                <button id="btnsave" type="button" data-id="" data-bp="" class="btn btn-info pull-right">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts{
+    <script>
+
+        $(document).ready(function () {
+            //$('#preloader-modal').modal('toggle');
+            var tablebp = $('#bp-listing').DataTable({
+                'search': true,
+                'paging': true,
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+
+            $(document).on('click', 'button[data-bpcode]', function (e) {
+                var bp = $(this).data('bpcode');
+                var id = $(this).data('docentry');
+                var max = $(this).data('maximum');
+                var min = $(this).data('minimum');
+                console.log(bp, max, min);
+                $('#bp-pane').hide();
+                $('#details-pane').show();
+                $('#btnsave').data("bp", bp);
+                $('#btnsave').data("id", id);
+
+                if (max == '' && min == '') {
+                    $('#maxtl').val(0);
+                    $('#mintl').val(0);
+
+                    $('#minrange').val(0);
+                    $('#maxrange').val(0);
+
+                    $('#lblmin').text(0);
+                    $('#lblmax').text(0);
+
+                } else {
+                    $('#maxtl').val(max);
+                    $('#mintl').val(min);
+
+                    $('#minrange').val(min);
+                    $('#maxrange').val(max);
+
+                    $('#lblmin').text(min);
+                    $('#lblmax').text(max);
+                }
+            });
+
+            $(document).on('click', '#btncancel', function () {
+                $('#bp-pane').show();
+                $('#details-pane').hide();
+            });
+
+            $(document).on('click', '#btnsave', function () {
+                var bp = $('#btnsave').data("bp");
+                var id = $('#btnsave').data("id");
+                var maximum = $("#maxtl").val();
+                var minimum = $("#mintl").val();
+                swal_question("Are you sure you want to add user?").then(function (result) {
+
+                    if (result.value) {
+                        $('#preloader-modal').modal('toggle');
+
+                        $.post('/TankLevelMaintenance/UpdateLevel',
+                            {
+                                DocEntry: id,
+                                CardCode: bp,
+                                MaxPressure: maximum,
+                                MinPressure: minimum
+                            }).done(result => {
+                                if (!result.includes("Error")) {
+                                    toast_success({ title: 'Success! Tank Level successfully updated!' });
+                                    setTimeout(location.reload.bind(location), 1500);
+                                }
+                                else {
+                                      $('#preloader-modal').modal('hide');
+
+                                    toast_error({
+                                        title: 'Action Failed ' + result + ''
+                                    });
+                                }
+                            })
+                    } else {
+                        toast_error({ title: 'Action cancelled' });
+                    }
+                });
+
+            });
+
+            $("#mintl").change(function () {
+                var maximum = parseFloat($("#maxtl").val());
+                var minimum = parseFloat($(this).val());
+                if (maximum < minimum) {
+                    toast_error({ title: 'Minimum should not exceed maximum' });
+                    $(this).val(maximum);
+                    $("#minrange").val(maximum);
+                } else {
+                    $(this).val(minimum);
+                    $("#minrange").val(minimum);
+                }
+            });
+
+            $("#minrange").change(function () {
+                var minimum = parseFloat($(this).val());
+                var maximum = parseFloat($("#maxtl").val());
+                if (minimum > maximum) {
+                    $("#minrange").val(maximum);
+                    $("#mintl").val(maximum);
+                } else {
+                    $("#minrange").val(minimum);
+                    $("#mintl").val(minimum);
+                }
+            });
+
+            $("#maxtl").change(function () {
+                var maximum = parseFloat($(this).val());
+                var minimum = parseFloat($("#mintl").val());
+                if (maximum < minimum) {
+                    toast_error({ title: 'Maximum should not less than minimum' });
+                    $(this).val(minimum);
+                    $("#maxrange").val(minimum);
+                } else {
+                    $("#maxrange").val(maximum);
+                }
+            });
+
+            $("#maxrange").change(function () {
+                var minimum = parseFloat($("#mintl").val());
+                var maximum = parseFloat($(this).val());
+                console.log(maximum, minimum);
+                if (maximum < minimum) {
+                    $("#maxrange").val(minimum);
+                    $("#maxtl").val(minimum);
+                } else {
+                    $("#maxrange").val(maximum);
+                    $("#maxtl").val(maximum);
+                }
+            });
+
+
+        });
+
+    </script>
+}

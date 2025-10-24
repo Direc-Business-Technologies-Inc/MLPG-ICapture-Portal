@@ -1,0 +1,243 @@
+﻿@{
+    ViewBag.Title = "Reports";
+}
+@model DomainLayer.ViewModels.ReportViewModel
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-solid" id="head-pane">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-file" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Reports
+                        </h1>
+                    </div>
+                </div>
+                <br />
+                <div class="col-lg-12">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <i class="fa fa-calendar"></i>
+                                </div>
+                                @Html.TextBoxFor(m => m.DateRange, new { @class = "form-control", id = "DateRange" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <button type="button" class="btn btn-success" id="export">Report 1</button>
+                        <button type="button" class="btn btn-success" id="export2">Report 2</button>
+                        <button type="button" class="btn btn-success" id="export3">Report 3</button>
+                        <button type="button" class="btn btn-success" id="export4">Report 4</button>
+                    </div>
+                </div>
+                <br />
+                <br />
+                <!-- /.box-header -->
+                <div class="container-fluid-full">
+                    <div id="tankpane">
+                        <div class="row">
+                            <br />
+                            <div class="box-body">
+                                <div class="row col-md-12">
+                                    <div id="meterpane">
+                                        <div class="col-md-12">
+                                            <table id="tanks" class="dataTable table table-hover w-100 table-bordered table-striped table-responsive">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Store Code</th>
+                                                        <th>Description</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @*@foreach (var item in Model.BpList)
+                                                        {
+                                                            <tr>
+                                                                <td>@item.CardCode</td>
+                                                                <td>@item.CardName</td>
+                                                                <td style="text-align:center">
+                                                                    <button type="button" class="btn btn-info" id="export" data-bpcode="@item.CardCode">GENERATE</button>
+                                                                </td>
+                                                            </tr>
+                                                        }*@
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script>
+
+        $(document).ready(function () {
+            var tanklist = $('#tanks').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+
+            $(document).on('click', '#export', function (e) {
+                var date = $('#DateRange').val();
+                var array = [];
+                var bpcode = [];
+                var table = $('#tanks').DataTable();
+                var rows = table.rows(0).data();
+
+
+                tanklist.rows().every(function (index, element) {
+                    var node = $(this.node());
+                    var row = node.find('#generate');
+
+                    array.push({ CardCode: row.data("docref") })
+
+                });
+
+
+                //array = table.columns(0).data();
+
+                //console.log(array);
+                ////console.log(rows);
+
+                // bpcode = array[0];
+                //var bpcode = $(this).data('bpcode')
+                $.post('/Reports/NewExport', { BpList: array, DateRange: date }).done(result => {
+                    if (result != "error") {
+                        toast_success({
+                            title: "Export Report Success",
+                            icon: "success",
+                            timer: 1500,
+                            showConfirmButton: false
+                        })
+
+                        $.post('/Reports/DownloadFile', { FileName: result }).done(result1 => {
+
+                        });
+                    } else {
+                        toast_error({ title: 'Error Exporting Report' });
+                    }
+                });
+            });
+
+
+         
+
+
+            $(document).on('click', '#export2', function (e) {
+                var date = $('#DateRange').val();
+                var array = [];
+                var bpcode = [];
+                var table = $('#tanks').DataTable();
+                var rows = table.rows(0).data();
+
+
+                tanklist.rows().every(function (index, element) {
+                    var node = $(this.node());
+                    var row = node.find('#generate');
+                    array.push({ CardCode: row.data("docref") })
+                });
+
+                $.post('/Reports/NewExportReport2', { BpList: array, DateRange: date }).done(result => {
+                    if (result != "error") {
+                        toast_success({
+                            title: "Export Report Success",
+                            icon: "success",
+                            timer: 1500,
+                            showConfirmButton: false
+                        })
+                    } else {
+                        toast_error({ title: 'Error Exporting Report' });
+                    }
+                });
+            });
+
+
+            $(document).on('click', '#export3', function (e) {
+                var date = $('#DateRange').val();
+                var array = [];
+                var bpcode = [];
+                var table = $('#tanks').DataTable();
+                var rows = table.rows(0).data();
+
+
+                tanklist.rows().every(function (index, element) {
+                    var node = $(this.node());
+                    var row = node.find('#generate');
+                    array.push({ CardCode: row.data("docref") })
+                });
+
+                $.post('/Reports/NewExportReport3', { BpList: array, DateRange: date }).done(result => {
+                    if (result) {
+                        toast_success({
+                            title: "Export Report Success",
+                            icon: "success",
+                            timer: 1500,
+                            showConfirmButton: false
+                        })
+                    } else {
+                        toast_error({ title: 'Error Exporting Report' });
+                    }
+                });
+            });
+
+
+            $(document).on('click', '#generate', function (e) {
+                ;
+                var bpcode = $(this).data('docref')
+                $.post('/Reports/Export2', { CardCode: bpcode }).done(result => {
+                    if (result) {
+                        toast_success({
+                            title: "Generate Report Success",
+                            icon: "success",
+                            timer: 1500,
+                            showConfirmButton: false
+                        })
+                    } else {
+                        toast_error({ title: 'Error Generating Report' });
+                    }
+                });
+                //}
+
+                //});
+
+            });
+
+
+
+            $(document).on('change', '#DateRange', function (e) {
+
+                var date = $('#DateRange').val();
+                $('#preloader-modal').modal('toggle');
+                // console.log(date);
+                $.post('/Reports/FindWithDate', { DateRange: date }).done(result => {
+                    tanklist.clear().draw();
+                    //  console.log(result);
+                    for (var x in result.BpList) {
+                        tanklist.row.add([
+                            result.BpList[x].CardCode,
+                            result.BpList[x].CardName,
+                            "<td style='text-align:center'><button type='button' id='generate' class='btn btn-info' data-docref='" + result.BpList[x].CardCode + "'>GENERATE</button></td>",
+                        ]).draw(true);
+                    }
+                    $('#preloader-modal').modal('hide');
+                });
+
+            });
+
+            $('#DateRange').daterangepicker({
+            });
+
+        });
+
+    </script>
+}

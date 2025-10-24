@@ -1,0 +1,81 @@
+﻿@using iCapPortal.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Log in";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+
+}
+
+@*<div class="login-box-container">
+        <div class="login-box-field">
+            <div class="row text-center middle">
+                <div class="row text-center middle">
+                    <div class="col-xs-1">
+                    </div>
+                    <div class="col-xs-1">
+                    </div>
+                    <div class="col-xs-1">
+                    </div>
+                    <div class="col-xs-7">
+                        <img src="~/images/DIREC2.png" class="img-responsive" style="height:100px; width:250px">
+                    </div>
+                </div>
+            </div>
+            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group has-feedback">
+                    @Html.TextBoxFor(m => m.Username, new { @class = "form-control", @Value = "admin" })
+                    @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                </div>
+                <div class="form-group has-feedback">
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", @Value = "1234" })
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                    <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Log in" id="submit" class="btn btn-block btn-primary" />
+                </div>
+
+            }
+        </div>
+
+        <div class="login-box-body">
+
+        </div>
+    </div>*@
+
+
+@*<form>
+    <input type="text" id="login" class="fadeIn second" name="login" placeholder="username">
+    <input type="text" id="password" class="fadeIn third" name="login" placeholder="password">
+    <input type="submit" class="fadeIn fourth" value="Log In">
+</form>*@
+
+@using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "", role = "form" }))
+{
+
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group has-feedback">
+        @Html.TextBoxFor(m => m.Username, new { @class = "form-control fadeIn second", @placeholder = "UserName" })
+        @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+        <span class="glyphicon glyphicon-user form-control-feedback"></span>
+    </div>
+
+    <div class="form-group has-feedback">
+        @Html.PasswordFor(m => m.Password, new { @class = "form-control fadeIn third", @placeholder = "Password" })
+        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+        <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Log in" id="submit" class="fadeIn fourth" />
+    </div>
+
+}

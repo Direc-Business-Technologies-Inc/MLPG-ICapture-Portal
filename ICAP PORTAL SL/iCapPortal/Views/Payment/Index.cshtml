@@ -1,0 +1,259 @@
+﻿
+@{
+    ViewBag.Title = "Payment Attachment";
+}
+
+
+@model DomainLayer.ViewModels.PaymentViewModel
+
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-solid">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-upload" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Payment
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body" style="width:100%;">
+
+                    <div class="col-md-12">
+                        <div class="editor-field">
+                            Select Year: | -    @Html.DropDownList("Years", new SelectList(ViewBag.Years as System.Collections.IEnumerable, Model.Year), Model.Year, new { style = "width: 150px;", id = "ddlYear" })
+                            @Html.ValidationMessageFor(model => model.Year)
+                        </div>
+
+                    </div>
+
+                    <br />
+                    <br />
+
+
+
+                    <div id="table-list_wrapper" class="dataTables_wrapper form-inline dt-bootstrap no-footer">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="tblPayment" class="table table-bordered dataTable no-footer" role="grid"
+                                       aria-describedby="table-list_info">
+                                    <thead>
+                                        <tr role="row">
+                                            <th>Month</th>
+                                            <th>Attachment</th>
+                                            <th>Remarks</th>
+                                            <th style="text-align:center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.Payments)
+                                        {
+                                            <tr>
+                                                <td>@item.Month</td>
+                                                <td>
+                                                    <button id="btnDLPic" style="background:none; border:none; color:cornflowerblue;"
+                                                            data-pic="@item.FileName">
+                                                        @item.FileName
+                                                    </button>
+                                                </td>
+                                                <td>@item.Remarks</td>
+                                                <td style="text-align:center">
+                                                    <button id="testtable" class="btn btn-info item-result" data-target="#upload-modal" data-toggle="modal"
+                                                            data-id="@item.ID"
+                                                            data-month="@item.Month"
+                                                            data-filename="@item.FileName"
+                                                            data-remarks="@item.Remarks">
+                                                        <i class=" fa fa-paperclip"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- /.row -->
+</section>
+
+
+
+
+@using (Html.BeginForm("PostFormModel", "Payment", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container">
+        <div class="row">
+            <div id="upload-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-sm" role="document">
+                    <div class="modal-content" style="background-color:white">
+                        <div class="modal-header">
+                            <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid-full">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <br />
+                                        <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                                            <i class="fa fa-upload" style="color:white"></i>
+                                            <h1 class="box-title" style="color:white;">
+                                                Uploading
+                                            </h1>
+                                        </div>
+                                        <div>
+                                            <label for="myfile">Select a file:</label>
+                                            @Html.TextBoxFor(model => model.UploadedFile, "", new { @type = "file", accept = "image/*" })
+                                            @Html.ValidationMessageFor(m => m.UploadedFile, "", new { @class = "text-danger float-left" })
+                                            <br />
+
+                                        </div>
+                                        <div>
+                                            <b>
+                                                <br />
+                                                Description
+                                            </b>
+                                        </div>
+                                        <div>
+                                            @Html.TextBoxFor(m => m.Remarks, new { @class = "form-control", @style = "height:7vh;font-size:12pt;", placeholder = "Remarks", id = "txtRemarks" })
+                                            @*@Html.ValidationMessageFor(m => m.Remarks, "", new { @class = "text-danger float-left" })*@
+                                        </div>
+                                        <br />
+                                        <br />
+                                        <button id="btnUpload" type="submit" style="width:100% " class="btn btn-success center-block">Add</button>
+                                        <input type="hidden" id="Month" name="Month" value="">
+                                        <input type="hidden" id="Year" name="Year" value="">
+                                        <br />
+                                        <br />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@section Scripts{
+    <script>
+
+
+
+
+        $(document).ready(function () {
+
+            $('select option:contains("it\'s me")').prop('selected', true);
+
+            var year = $('#ddlYear').val();
+
+            var _tblPayment = $('#tblPayment').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']],
+                'paging': true,
+                'lengthChange': true,
+                'searching': true,
+                'ordering': true,
+                'info': true,
+            });
+
+            $(document).on('change', '#ddlYear', function (e) {
+                _tblPayment.clear();
+                $.post('/Payment/YearFilter', { Year: $('#ddlYear').val() }).done(result => {
+                    for (var x in result.Payments) {
+                        _tblPayment.row.add([
+                            result.Payments[x].Month,
+                            " <button id='btnDLPic' style='background: none; border: none; color: cornflowerblue;' data-pic='" + result.Payments[x].FileName + "'> " + result.Payments[x].FileName + "</button> ",
+                            result.Payments[x].Remarks,
+                            "<button id='testtable' class='btn btn-info item-result' data-target='#upload-modal' data-toggle='modal' " +
+                            " data-id='" + result.Payments[x].ID + "', " +
+                            " data-month='" + result.Payments[x].Month + "' " +
+                            " data-filename='" + result.Payments[x].FileName + "' " +
+                            " data-remarks='" + result.Payments[x].Remarks + "' " +
+                            " > <i class='fa fa-paperclip'></i></button>"
+                        ]).draw(false);
+                    }
+                });
+            });
+
+
+            var month = "";
+            var year1 = "";
+
+            $(document).on('click', '#testtable', function (e) {
+                month = $(this).data('month');
+                year1 = $('#ddlYear').val();
+                $('#Month').val(month);
+                $('#Year').val(year1);
+                console.log(month);
+                console.log(year);
+            }).on('submit', 'PaymentForm', function (e) {
+                e.preventDefault();
+                console.log('test');
+                $.ajax({
+                    url: this.action,
+                    type: this.method,
+                    data: $(this).serialize(),
+                    success: function (data) {
+                        if (data.includes("Success")) {
+                            toast_success({
+                                title: "Form Uploading Success",
+                                icon: "success",
+                                timer: 1500,
+                                showConfirmButton: false
+                            })
+                            setTimeout(location.reload.bind(location), 2000);
+                            //swal('Success', 'Sales Quotation Posted Successfully', 'success');
+                        }
+                        else {
+                            toast_error({ title: 'Error Uploading Form' });
+                            //swal('Something Went Wrong', data, 'warning');
+                        }
+
+                    }
+                });
+
+            });
+
+
+
+        });
+
+    </script>
+}

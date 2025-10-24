@@ -1,0 +1,155 @@
+﻿
+@{
+    ViewBag.Title = "Meter Reading Report";
+}
+@model DomainLayer.ViewModels.ReportViewModel
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-solid" id="head-pane">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-file" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            List of Meter Reading Reports
+                        </h1>
+                    </div>
+                </div>
+                <br />
+                <div class="col-lg-12">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <i class="fa fa-calendar"></i>
+                                </div>
+                                <input type="datetime" class="form-control" />
+                                @*@Html.TextBoxFor(m => m.DateRange, new { @class = "form-control", id = "DateRange" })*@
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="col-lg-6">
+                            <button type="button" class="btn btn-success" id="export">Generate PDF</button>
+                        </div>*@
+                </div>
+                <br />
+                <br />
+                <!-- /.box-header -->
+                <div class="container-fluid-full">
+                    <div id="tankpane">
+                        <div class="row">
+                            <br />
+                            <div class="box-body">
+                                <div class="row col-md-12">
+                                    <div id="meterpane">
+                                        <div class="col-md-12">
+                                            <div style="height:400px;overflow-y:scroll">
+                                                <table id="posted" class="table table-bordered dataTable" role="grid" style="padding-right:10px">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Store</th>
+                                                            <th>Tenant</th>
+                                                            <th>Pressure</th>
+                                                            <th>UoM</th>
+                                                            <th>ConvertionFactor</th>
+                                                            <th>InventoryUom</th>
+                                                            <th>BillingUom</th>
+                                                            <th>ScannedDate</th>
+                                                            <th>U_Previous</th>
+                                                            <th>U_Present</th>
+                                                            <th>U_Consumption</th>
+                                                            <th>Method</th>
+                                                            <th>Remarks</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @*@foreach (var item in Model.MeterReadingReportss)
+                                                        {
+                                                            <tr>
+                                                                <td>@item.Store</td>
+                                                                <td>@item.Tenant</td>
+                                                                <td>@item.Pressure</td>
+                                                                <td>@item.UoM</td>
+                                                                <td>@item.ConvertionFactor</td>
+                                                                <td>@item.InventoryUom</td>
+                                                                <td>@item.BillingUom</td>
+                                                                <td>@item.ScannedDate</td>
+                                                                <td>@item.U_Previous</td>
+                                                                <td>@item.U_Present</td>
+                                                                <td>@item.U_Consumption</td>
+                                                                <td>@item.Method</td>
+                                                                <td>@item.Remarks</td>
+                                                            </tr>
+                                                        }*@
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts{
+    <script>
+        $('#DateRange').daterangepicker({
+        });
+        var meterposteddetails;
+        var meterposteddetails = $('#posted').DataTable({
+            'paging': false,
+            'lengthChange': true,
+            'searching': true,
+            'ordering': true,
+            'info': true,
+            'autoWidth': true,
+            'dom': 'Bfrtip',
+        });
+
+
+            //var meterdetails1;
+            //var meterdetails1 = $('#posted').DataTable({
+            //    'paging': true,
+            //    'lengthChange': true,
+            //    'searching': true,
+            //    'ordering': true,
+            //    'info': true,
+            //    'autoWidth': true,
+            //    'dom': 'Bfrtip',
+            //});
+
+            //$.post("/MeterReading/MeterReadings").then(function (response) {
+            //    //meterdetails1.clear().draw();
+            //    //meterdetails1.destroy();
+            //    meterdetails1 = $('#posted').DataTable({
+            //        'paging': true,
+            //        'lengthChange': true,
+            //        'searching': true,
+            //        'ordering': true,
+            //        'info': true,
+            //        'autoWidth': true,
+            //        'fixedColumns': true,
+            //        'dom': 'Bfrtip',
+            //        'data': response.MeterReadings,
+            //        'columns': [
+            //            { 'data': 'Id' },
+            //            { 'data': 'CardCode' },
+            //            { 'data': 'CustomerGroup' },
+            //            { 'data': 'Branch' },
+            //            { 'data': 'Tenant' },
+            //            { 'data': 'ScannedDate' },
+            //            { 'data': 'Personnel' },
+            //            { 'data': 'Meter' },
+            //            { 'data': 'ReatingType' },
+            //            { 'data': 'Method' },
+            //        ],
+            //    });
+            //    $('#preloader-modal').modal('hide');
+            //});
+    </script>
+}
+

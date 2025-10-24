@@ -1,0 +1,157 @@
+﻿
+<aside class="main-sidebar side control-sidebar control-sidebar-dark">
+    <!-- sidebar: style can be found in sidebar.less -->
+    <section class="sidebar" id="sideBar">
+        <!-- Sidebar user panel -->
+        <div class="user-panel">
+            <div class="pull-left image">
+                <img src="/images/user icon2.png" class="img-circle" alt="User Image">
+            </div>
+            <div class="pull-left info">
+                <p>@Session["Name"]</p>
+                <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+            </div>
+        </div>
+        <!-- sidebar menu: : style can be found in sidebar.less -->
+        <ul class="sidebar-menu" data-widget="tree">
+
+
+
+
+
+
+            <li class="header">MAIN NAVIGATION</li>
+
+            <li id="0">
+                <a href="/Home/Index" class="hvr-bounce-to-left">
+                    <i class="fa fa-dashboard"></i> <span>Dashboard</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+
+            @*<li id="0">
+            <a href="/Payment/Index" class="hvr-bounce-to-left">
+                <i class="fa fa-money"></i> <span>Payment Attachment</span>
+                <span class="pull-right-container">
+                </span>
+            </a>
+        </li>*@
+
+
+            <li id="1">
+                <a href="/MeterReading/Index" class="hvr-bounce-to-left METER_READING_LOGS">
+                    <i class="fa fa-bar-chart-o"></i>
+                    <span>Meter Reading Logs</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="2">
+                <a href="/TankLevelMonitoring/Index" class="hvr-bounce-to-left">
+                    <i class="fa fa-file"></i>
+                    <span>Tank Level Monitoring</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="12">
+                <a href="/TruckMeterMonitoring/Index" class="hvr-bounce-to-left">
+                    <i class="fa fa-file"></i>
+                    <span>Purchasing Logs</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="1">
+                <a href="/TankReconcile/Index" class="hvr-bounce-to-left TANK_RECONCILE">
+                    <i class="fa fa-exchange"></i>
+                    <span>Tank Reconcile</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="3">
+                <a href="/TankLevelMaintenance/Index" class="hvr-bounce-to-left">
+                    <i class="fa fa-line-chart"></i>
+                    <span>Tank Level Maintenance</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="4">
+                <a href="/QrCodePrinting/Index" class="hvr-bounce-to-left">
+                    <i class="fa fa-qrcode"></i>
+                    <span>QR Code Printing</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            @*<li id="10">
+            <a href="/TenantForm/Index" class="hvr-bounce-to-left TENANT_FORM">
+                <i class="fa fa-upload"></i>
+                <span>Tenant Forms</span>
+                <span class="pull-right-container">
+                </span>
+            </a>
+        </li>*@
+            @*<li id="11">
+            <a href="/FormDownload/Index" class="hvr-bounce-to-left TENANT_DOWNLOAD">
+                <i class="fa fa-download"></i>
+                <span>Form Download</span>
+                <span class="pull-right-container">
+                </span>
+            </a>
+        </li>*@
+            <li id="5">
+                <a href="/Configuration/Index" class="hvr-bounce-to-left">
+                    <i class="fa fa-gear"></i>
+                    <span>Configuration</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="2" hidden>
+                <a href="/UserManagement/Index" class="hvr-bounce-to-left">
+                    <i class="fa fa-users"></i>
+                    <span>User Management</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="2">
+                <a href="/ListOfMeterReading/ListOfMeterReading" class="hvr-bounce-to-left">
+                    <i class="fa fa-file-o"></i>
+                    <span>List of Meter Reading Reports</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="2">
+                <a href="/ListOfTankMeterReport/ListOfTankMeterReport" class="hvr-bounce-to-left">
+                    <i class="fa fa-file-o"></i>
+                    <span>List of Tank Reading Reports</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+            <li id="6">
+                <a href="/Account/LogOff" class="hvr-bounce-to-left">
+                    <i class="fa fa-sign-out"></i>
+                    <span>Logout</span>
+                    <span class="pull-right-container">
+                    </span>
+                </a>
+            </li>
+
+
+
+
+        </ul>
+
+
+
+    </section>
+    <!-- /.sidebar -->
+</aside>
+

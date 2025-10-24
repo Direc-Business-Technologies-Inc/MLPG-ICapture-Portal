@@ -1,0 +1,137 @@
+﻿@model iCapPortal.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+<section class="content">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <div class="box box-solid">
+            <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+
+                <div class="col-md-6">
+                    <i class="glyphicon glyphicon-plus" style="color:white"></i>
+                    <h1 class="box-title" style="color:white;">
+                        Add User
+                    </h1>
+                </div>
+            </div>
+            <div class="box-body" style="width:100%;">
+                <br />
+                <div class="col-md-12">
+                    @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form", id = "register" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
+                            <div class="col-md-10">
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.FirstName, new { @class = "col-md-2 control-label" })
+                            <div class="col-md-10">
+                                @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.MiddleName, new { @class = "col-md-2 control-label" })
+                            <div class="col-md-10">
+                                @Html.TextBoxFor(m => m.MiddleName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.MiddleName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.LastName, new { @class = "col-md-2 control-label" })
+                            <div class="col-md-10">
+                                @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
+                            <div class="col-md-10">
+                                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 control-label" })
+                            <div class="col-md-10">
+                                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <input type="submit" class="btn btn-default btn-sm btn-round" value="Register" />
+
+                                <button class="btn btn-default btn-sm btn-round" type="button" onclick="window.location='@Url.Action("Index", "UserManagement")'">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        //$("#register").submit(function (e) {
+            e.preventDefault();
+            var form = $(this);
+            form.validate().settings.ignore = ":disabled";
+            if (form.valid()) {
+                  var formdata = new FormData($(this).get(0));
+
+                    $.ajax({
+                        url: this.action,
+                        type: this.method,
+                        data: formdata,
+                        processData: false,
+                        contentType: false,
+                        beforeSend: function () {
+                            // Doing some loading gif stuff
+                        },
+                        success: function (result) {
+                            console.log(result)
+                            // element is div holding the ParticalView
+                            if (result) {
+                                swal({
+                                    title: 'Quotation Created',
+                                    timer: 1000,
+                                    type: "success",
+                                    showCancelButton: false,
+                                    showConfirmButton: false,
+                                    closeOnConfirm: false,
+                                    closeOnCancel: false
+                                });
+                                location.reload();
+                            }
+                            else {
+                                swal({
+                                    title: result,
+                                    timer: 1000,
+                                    type: "error",
+                                    showCancelButton: false,
+                                    showConfirmButton: false,
+                                    closeOnConfirm: false,
+                                    closeOnCancel: false
+                                });
+                            }
+                        },
+                        complete: function () {
+                            $('form').data('validator', null);
+                            $.validator.unobtrusive.parse($('form'));
+                            // And so on.
+                        }
+                    });
+            }
+        });
+    </script>
+}

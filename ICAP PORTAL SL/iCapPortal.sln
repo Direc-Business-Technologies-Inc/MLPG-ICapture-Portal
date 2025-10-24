@@ -1,0 +1,44 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32126.315
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iCapPortal", "iCapPortal\iCapPortal.csproj", "{E834FF3E-96F1-42C2-8544-9D04041C509F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DirecLayer", "DirecLayer\DirecLayer.csproj", "{4668E7B3-F09C-441E-9FD5-75DEAA14F6BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DomainLayer", "DomainLayer\DomainLayer.csproj", "{98AD457C-6817-4A72-8C9F-F78C5DDFBEFC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfrastructureLayer", "InfrastructureLayer\InfrastructureLayer.csproj", "{99981AD6-3E92-4699-ADC0-67BD98DBC6EF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E834FF3E-96F1-42C2-8544-9D04041C509F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E834FF3E-96F1-42C2-8544-9D04041C509F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E834FF3E-96F1-42C2-8544-9D04041C509F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E834FF3E-96F1-42C2-8544-9D04041C509F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4668E7B3-F09C-441E-9FD5-75DEAA14F6BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4668E7B3-F09C-441E-9FD5-75DEAA14F6BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4668E7B3-F09C-441E-9FD5-75DEAA14F6BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4668E7B3-F09C-441E-9FD5-75DEAA14F6BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98AD457C-6817-4A72-8C9F-F78C5DDFBEFC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98AD457C-6817-4A72-8C9F-F78C5DDFBEFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98AD457C-6817-4A72-8C9F-F78C5DDFBEFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98AD457C-6817-4A72-8C9F-F78C5DDFBEFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99981AD6-3E92-4699-ADC0-67BD98DBC6EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99981AD6-3E92-4699-ADC0-67BD98DBC6EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99981AD6-3E92-4699-ADC0-67BD98DBC6EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99981AD6-3E92-4699-ADC0-67BD98DBC6EF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		VisualSVNWorkingCopyRoot = .
+		SolutionGuid = {0298AB77-1D63-4D3A-A9E0-1931D50D0F05}
+	EndGlobalSection
+EndGlobal

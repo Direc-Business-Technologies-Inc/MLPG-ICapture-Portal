@@ -1,0 +1,581 @@
+﻿@model DomainLayer.ViewModels.ConfigurationViewModel
+
+@{
+    ViewBag.Title = "Configuration";
+}
+<section class="content">
+    <div class="row">
+        <div class="col-md-5">
+            <div class="box box-solid">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-gear" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Settings
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body" style="width:100%;">
+                    <table id="table-list" class="table table-bordered dataTable" role="grid"
+                           aria-describedby="example1_info">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Path Settings</td>
+                                <td>
+                                    <button type="button" class="btn btn-info btn-outline-dark" id="btnpathset"><i class="fa fa-arrow-circle-o-right"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Connection Settings</td>
+                                <td>
+                                    <button type="button" class="btn btn-info btn-outline-dark" id="btnconnectset"><i class="fa fa-arrow-circle-o-right"></i></button>
+                                </td>
+                            </tr>
+                            @*<tr>
+                                    <td>Automatic Posting</td>
+                                    <td>
+                                        <button type="button" class="btn btn-info btn-outline-dark" id="btnpostset"><i class="fa fa-arrow-circle-o-right"></i></button>
+                                    </td>
+                                </tr>*@
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="box box-solid" style="display:none" id="automaticPosting">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-4">
+                        <i class="fa fa-gear" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Automatic Posting
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body" style="width:100%;">
+                    <table class="table table-bordered dataTable" role="grid"
+                           aria-describedby="example1_info" id="table-ap">
+                        <thead>
+                            <tr>
+                                <th style="width:70%">Name</th>
+                                <th style="width:5%">Value</th>
+                                <th style="width:25%">Last Update</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <br />
+                    <button class="btn btn-info btn-save pull-right btn-auth" data-set="POSTING_SETTINGS" id="btnsaveap">SAVE</button>
+                </div>
+            </div>
+            <div class="box box-solid" style="display:none" id="pathSetting">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-4">
+                        <i class="fa fa-gear" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Connection Settings
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body" style="width:100%;">
+                    <table class="table table-bordered dataTable" role="grid"
+                           aria-describedby="example1_info" id="table-ps">
+                        <thead>
+                            <tr>
+                                <th style="width:25%">Connection Settings</th>
+                                <th style="width:50%">Value</th>
+                                <th style="width:25%">Last Update</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <br />
+                    <button class="btn btn-info btn-save pull-right btn-auth" data-set="CONNECTION_SETTINGS" id="btnsaveps">SAVE</button>
+                </div>
+            </div>
+            <div class="box box-solid" style="display:none" id="connectionSetting">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-4">
+                        <i class="fa fa-gear" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Service Layer Setup
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body" style="width:100%;">
+                    <table class="table table-bordered dataTable" role="grid"
+                           aria-describedby="example1_info" id="table-cs">
+                        <thead>
+                            <tr>
+                                <th style="width:25%">Connection Settings</th>
+                                <th style="width:50%">Value</th>
+                                <th style="width:25%">Last Update</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <br />
+                    <button class="btn btn-info btn-save pull-right btn-auth" data-set="SL_SETTINGS" id="btnsavecs">SAVE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="select-company" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel-2" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="card">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="exampleModalLabel-2">Select Company</h3>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    <table id="companyTable" class="table table-bordered table-responsive-lg" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Company Name</th>
+                                <th>Database</th>
+                                <th>Localization</th>
+                                <th>Version</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+
+                <div class="modal-footer">
+                    <input type="submit" value="Submit" class="btn btn-gradient-info mr-2" />
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+
+    <script>
+        function getDateFormatted(date) {
+            return date.getDate() + "/" + date.getMonth() + "/" + date.getFullYear();
+        }
+
+        $(document).ready(function () {
+            var list = $('#table-list').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+            var csrow = $('#table-cs').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+            var psrow = $('#table-ps').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+            var aprow = $('#table-ap').DataTable({
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+
+            GetHiddenFields();
+
+            $(document).on('click', '#btnconnectset', function () {
+                //$('#preloader-modal').modal('toggle');
+                $('#table-cs').DataTable().clear();
+                $.post('/Configuration/GetSetting').done(result => {
+                    console.log(result);
+                    if (result.ConnectionSettingsList != 0) {
+                        for (var x in result.ConnectionSettingsList) {
+                            var date = result.ConnectionSettingsList[x].UpdateDate.replace(/\/Date\((-?\d+)\)\//, '$1');
+                            var datex = new Date(parseInt(date));
+                            var desc = "";
+                            if (result.ConnectionSettingsList[x].Desc != null) {
+                                desc = result.ConnectionSettingsList[x].Desc;
+                            }
+                            csrow.row.add([
+                                '<td>' + result.ConnectionSettingsList[x].Title + '<td/>',
+                                '<input type="text" class="form-control" style="width:100%" data-dsp="' + result.ConnectionSettingsList[x].Title + '" value="' + desc + '" id="csval">',
+                                '<td>' + getDateFormatted(datex) + '<td/>'
+                            ]).draw(false);
+                        }
+                    } else {
+                        csrow.row.add([
+                            '<td>URL</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="https" data-dsp="URL" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>Port</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="30000" data-dsp="Port" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>ServerType</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="dst_MSSQL2014" data-dsp="ServerType" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>ServerName</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="192.168.2.93" data-dsp="ServerName" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>ServerIPAddress</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="ServerIPAddress" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>SAPDatabase</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="SBO_Macro_2017_Live_Final" data-dsp="SAPDatabase" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>SAPDBUserID</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="manager" data-dsp="SAPDBUserID" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>SAPDBPassword</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="1234" data-dsp="SAPDBPassword" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>SAPUserID</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="sa" data-dsp="SAPUserID" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>SAPPassword</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="B1Admin" data-dsp="SAPPassword" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        csrow.row.add([
+                            '<td>SAPLicense</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="192.168.2.93" data-dsp="SAPLicense" id="csval">',
+                            '<td></td>'
+                        ]).draw(false);
+                    }
+                });
+                $('#automaticPosting').hide()
+                $('#automaticPosting').addClass("hiddenDiv")
+                $('#pathSetting').hide()
+                $('#pathSetting').addClass("hiddenDiv")
+                //$('#preloader-modal').modal('hide');
+                $('#connectionSetting').show()
+                $('#connectionSetting').removeClass("hiddenDiv")
+                GetHiddenFields();
+            });
+
+            $(document).on('click', '#btnsavecs', function () {
+                var cluster = $('#btnsavecs').data("set");
+                console.log(cluster);
+                //var displayname =
+                lineset = [];
+
+                csrow.rows().every(function (index, element) {
+
+                    var node = $(this.node());
+                    var row = node.find('#csval');
+                    console.log(row)
+                    lineset.push({
+                        Name: row.data("dsp"),
+                        Value: row.val()
+                    });
+                });
+
+                console.log(lineset.length);
+                Swal.fire({
+                    title: 'Are you sure you want to save changes?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.value) {
+                        $.post('/Configuration/SaveSettings',
+                            {
+                                Cluster: cluster,
+                                Sets: lineset
+                            }).done(result => {
+                                console.log(result);
+                                if (!result.includes("Error")) {
+                                    Swal.fire({
+                                        position: 'center',
+                                        icon: 'success',
+                                        title: 'Successfully updated!',
+                                        showConfirmButton: false
+                                    })
+                                    setTimeout(location.reload.bind(location), 1500);
+                                }
+                                else {
+                                    Swal.fire({
+                                        title: result,
+                                        showConfirmButton: false,
+                                        timer: 1000
+                                    })
+                                }
+                            })
+                    } else {
+                        Swal.fire({ title: 'Action cancelled', showConfirmButton: false, timer: 1000 });
+                    }
+                });
+            });
+
+            $(document).on('click', '#btnpathset', function () {
+                $.post('/Configuration/GetSetting').done(result => {
+                   // $('#preloader-modal').modal('toggle');
+                    $('#table-ps').DataTable().clear();
+                    console.log(result);
+                    if (result.PathSettingsList != 0) {
+                        $("#table-ps > tbody").empty();
+                        for (var x in result.PathSettingsList) {
+                            var date = result.PathSettingsList[x].UpdateDate.replace(/\/Date\((-?\d+)\)\//, '$1');
+                            var datex = new Date(parseInt(date));
+                            var desc = "";
+                            if (result.PathSettingsList[x].Desc != null) {
+                                desc = result.PathSettingsList[x].Desc;
+                            }
+                            psrow.row.add([
+                                '<td>' + result.PathSettingsList[x].Title + '<td/>',
+                                '<input type="text" class="form-control" style="width:100%" data-dsp="' + result.PathSettingsList[x].Title + '" value="' + desc + '" id="psval">',
+                                '<td>' + getDateFormatted(datex) + '<td/>'
+                            ]).draw(false);
+                        }
+                    } else {
+                        psrow.row.add([
+                            '<td>APIURL</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="APIURL" id="psval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        psrow.row.add([
+                            '<td>TankLevel</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="TankLevel" id="psval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        psrow.row.add([
+                            '<td>GasMeter</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="GasMeter" id="psval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        psrow.row.add([
+                            '<td>Pressure</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="Pressure" id="psval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        psrow.row.add([
+                            '<td>TankLevel</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="TankLevel" id="psval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        //psrow.row.add([
+                        //    '<td>Temperature</td>',
+                        //    '<input type="text" class="form-control" style="width:100%" value="" data-dsp="Temperature" id="psval">',
+                        //    '<td></td>'
+                        //]).draw(false);
+                        psrow.row.add([
+                            '<td>Acknowledgement(GasMeter)</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="Acknowledgement(GasMeter)" id="psval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        psrow.row.add([
+                            '<td>Acknowledgement(Tank)</td>',
+                            '<input type="text" class="form-control" style="width:100%" value="" data-dsp="Acknowledgement(GasTank)" id="psval">',
+                            '<td></td>'
+                        ]).draw(false);
+                    }
+                });
+
+                $('#automaticPosting').hide()
+                $('#automaticPosting').addClass("hiddenDiv")
+                $('#pathSetting').show()
+                $('#pathSetting').removeClass("hiddenDiv")
+                $('#connectionSetting').hide()
+                $('#connectionSetting').addClass("hiddenDiv")
+                GetHiddenFields()
+            });
+
+            $(document).on('click', '#btnsaveps', function () {
+                var cluster = $('#btnsaveps').data("set");
+                console.log(cluster);
+                //var displayname =
+                lineset = [];
+
+                psrow.rows().every(function (index, element) {
+                    var node = $(this.node());
+                    var row = node.find('#psval');
+                    console.log(row)
+                    lineset.push({
+                        Name: row.data("dsp"),
+                        Value: row.val()
+                    });
+                });
+
+                console.log(lineset);
+                Swal.fire({
+                    title: 'Are you sure you want to save changes?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.value) {
+                        $.post('/Configuration/SaveSettings',
+                            {
+                                Cluster: cluster,
+                                Sets: lineset
+                            }).done(result => {
+                                console.log(result);
+                                if (!result.includes("Error")) {
+                                    Swal.fire({
+                                        position: 'center',
+                                        icon: 'success',
+                                        title: 'Successfully updated!',
+                                        showConfirmButton: false
+                                    })
+                                    setTimeout(location.reload.bind(location), 1500);
+                                }
+                                else {
+                                    Swal.fire({
+                                        title: result,
+                                        showConfirmButton: false,
+                                        timer: 1000
+                                    })
+                                }
+                            })
+                    } else {
+                        Swal.fire({ title: 'Action cancelled', showConfirmButton: false, timer: 1000 });
+                    }
+                });
+            });
+
+            $(document).on('click', '#btnpostset', function () {
+                //$('#preloader-modal').modal('toggle');
+                $.post('/Configuration/GetSetting').done(result => {
+                    $('#table-ap').DataTable().clear();
+                    console.log(result);
+                    if (result.PostSettingsList != 0) {
+                        $("#table-ap > tbody").empty();
+                        for (var x in result.PostSettingsList) {
+                            var date = result.PostSettingsList[x].UpdateDate.replace(/\/Date\((-?\d+)\)\//, '$1');
+                            var datex = new Date(parseInt(date));
+                            aprow.row.add([
+                                '<td>' + result.PostSettingsList[x].Title + '<td/>',
+                                '<input type="checkbox" data-dsp="' + result.PostSettingsList[x].Title + '" id="apval" checked="' + result.PostSettingsList[x].IsActive + '">',
+                                '<td>' + getDateFormatted(datex) + '<td/>'
+                            ]).draw(false);
+                        }
+                    } else {
+                        aprow.row.add([
+                            '<td>GoodsIssue</td>',
+                            '<input type="checkbox" checked="" data-dsp="GoodsIssue" id="apval">',
+                            '<td></td>'
+                        ]).draw(false);
+                        aprow.row.add([
+                            '<td>GoodsReceipt</td>',
+                            '<input type="checkbox" checked="" data-dsp="GoodsReceipt" id="apval">',
+                            '<td></td>'
+                        ]).draw(false);
+                    }
+                });
+                $('#automaticPosting').show()
+                $('#automaticPosting').removeClass("hiddenDiv")
+                $('#pathSetting').hide()
+                $('#pathSetting').addClass("hiddenDiv")
+                $('#connectionSetting').hide()
+                $('#connectionSetting').addClass("hiddenDiv")
+                GetHiddenFields()
+            });
+
+            $(document).on('click', '#btnsaveap', function () {
+                var cluster = $('#btnsaveap').data("set");
+                console.log(cluster);
+                //var displayname =
+                lineset = [];
+
+                aprow.rows().every(function (index, element) {
+                    var node = $(this.node());
+                    var row = node.find('#apval');
+                    lineset.push({
+                        Name: row.data("dsp"),
+                        Value: "Automatic Posting",
+                        IsActive: row.is(':checked')
+                    });
+                });
+
+                console.log(lineset.length);
+                Swal.fire({
+                    title: 'Are you sure you want to save changes?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.value) {
+                        $.post('/Configuration/SaveSettings',
+                            {
+                                Cluster: cluster,
+                                Sets: lineset
+                            }).done(result => {
+                                console.log(result);
+                                if (!result.includes("Error")) {
+                                    Swal.fire({
+                                        position: 'center',
+                                        icon: 'success',
+                                        title: 'Successfully updated!',
+                                        showConfirmButton: false
+                                    })
+                                    setTimeout(location.reload.bind(location), 1500);
+                                }
+                                else {
+                                    Swal.fire({
+                                        title: result,
+                                        showConfirmButton: false,
+                                        timer: 1000
+                                    })
+                                }
+                            })
+                    } else {
+                        Swal.fire({ title: 'Action cancelled', showConfirmButton: false, timer: 1000 });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        function GetHiddenFields() {
+            //var hiddenfields = $('input:hidden')
+
+            $('input:visible').each(function () {
+
+                if ($(this).is('[readonly="readonly"]')) {
+
+                }
+                else {
+
+                    $(this).prop('required', true);
+                }
+            });
+
+            $(".hiddenDiv :input").prop('required', null);
+            //$('input:hidden').each(function () {
+            //    $(this).prop('required', false);
+            //});
+        }
+    </script>
+}

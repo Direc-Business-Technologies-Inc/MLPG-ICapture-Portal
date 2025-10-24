@@ -1,0 +1,1376 @@
+﻿@{
+    ViewBag.Title = "Meter Reading";
+}
+@model DomainLayer.ViewModels.MeterReadingViewModel
+
+<section class="content">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-solid">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-bar-chart-o" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Meter Reading
+                        </h1>
+                    </div>
+                </div>
+                <br />
+
+                <div class="box-body">
+                    <ul class="nav nav-tabs" id="mytab" role="tablist">
+                        <li class="nav-item active">
+                            <a class="nav-link active" id="active-tab" data-toggle="tab" href="#active" role="tab"
+                               aria-controls="active" aria-selected="true">List of Consumptions</a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" id="others-tab" data-toggle="tab" href="#others" role="tab"
+                               aria-controls="others" aria-selected="false">List of Others</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" id="inactive-tab" data-toggle="tab" href="#inactive" role="tab"
+                               aria-controls="inactive" aria-selected="false">List of Posted</a>
+                        </li>
+                    </ul>
+                    <br />
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="active">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    @*<div class="input-group">
+            <div class="input-group-addon">
+                <i class="fa fa-calendar"></i>
+            </div>
+            @Html.TextBoxFor(m => m.DateRange, new { @class = "form-control", id = "DateRange" })
+        </div>*@
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Date</h5>
+                                        <div class="dropdown bootstrap-select">
+                                            <input class="form-control" type="date" id="dateFrom" />
+                                        </div>
+                                    </div>
+                                    @*<div class="col-md-3">
+            <h5 class="m-t-30 m-b-10">Date To</h5>
+            <div class="dropdown bootstrap-select dropup">
+                <input class="form-control" type="date" id="dateTo" />
+            </div>
+        </div>*@
+
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Customer Group</h5>
+                                        <select class="form-control select2" style="width: 100%;" id="branch">
+                                            @foreach (var item in Model.CustomerGroupList)
+                                            {
+                                                <option value="@item.FieldName">@item.FieldName</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Billing Code</h5>
+                                        <select class="form-control select2" style="width: 100%;" id="billcode">
+                                            @foreach (var item in Model.BillingList)
+                                            {
+                                                <option value="@item.FieldName">@item.FieldName</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Pressure</h5>
+                                        <select class="form-control select2" style="width: 100%;" id="pressure">
+                                            @foreach (var item in Model.PressureList)
+                                            {
+                                                <option value="@item.FieldName">@item.FieldName</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-1">
+                                        <h5 class="m-t-30 m-b-10" style="color:white">Filter</h5>
+                                        <div class="dropdown bootstrap-select dropup">
+                                            <button class="form-control btn-success" id="btnSearch">Filter</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <h5 class="m-t-30 m-b-10" style="color:white">Clear</h5>
+                                        <div class="dropdown bootstrap-select dropup">
+                                            <button class="form-control btn-info" id="btnClear">Clear</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10" style="color:white">Date To</h5>
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
+                                                GENERATE REPORT
+                                                <span>&nbsp;</span>
+                                                <span class="caret"></span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="#" id="btnGenerateMeter1"><i class=" fa fa-file-text"></i> Meter Reading</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                </div>
+                            <br />
+                            <br />
+                            <br />
+                            <div class="row">
+                                <br />
+                                <div id="meterpane">
+                                    <div class="col-md-12">
+                                        <table id="meter-details2" class="table table-bordered dataTable" role="grid">
+                                            <thead>
+                                                <tr>
+                                                    <th><input type="checkbox" class="fieldcheck" id="checkall2" /></th>
+                                                    <th>Id</th>
+                                                    @*<th>DocEntry</th>*@
+                                                    <th>Serial</th>
+                                                    <th>Customer Group</th>
+                                                    <th>Billing Code</th>
+                                                    <th>Tenant</th>
+                                                    <th>Date</th>
+                                                    <th>Technician</th>
+                                                    <th>Meter(Current)</th>
+                                                    <th>Tenant Representative</th>
+                                                    <th>Site Status</th>
+                                                    <th>Method</th>
+                                                    <th>Remarks</th>
+                                                    <th>Attachment</th>
+                                                    <th>Acknowledgement</th>
+                                                    @*<th></th>*@
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.MeterReadings)
+                                                {
+                                                    <tr>
+                                                        <td style="text-align:center"><input type="checkbox" class="fieldcheck" /></td>
+                                                        <td>@item.Id</td>
+                                                        <td>@item.CardCode</td>
+                                                        <td>@item.CustomerGroup</td>
+                                                        <td>@item.Branch</td>
+                                                        <td>@item.Tenant</td>
+                                                        <td>@item.ScanDate</td>
+                                                        <td>@item.Technician</td>
+                                                        <td>@item.Meter</td>
+                                                        <td>@item.TenantRepresentative</td>
+                                                        <td>@item.Status</td>
+                                                        <td>@item.Method</td>
+                                                        <td>@item.Remarks</td>
+                                                        <td style="text-align:center">
+                                                            <button type="button" class="btn btn-info" data-docref="@item.Id"><i class=" fa fa-paperclip"></i></button>
+                                                        </td>
+                                                        <td style="text-align:center">
+                                                            <button type="button" class="btn btn-info" data-docsign="@item.Id"><i class=" fa fa-paperclip"></i></button>
+                                                        </td>
+                                                    </tr>
+                                                }
+
+                                                @*<td>@item.ScannedDateWithTime</td>*@
+                                            </tbody>
+                                        </table>
+                                        <br />
+                                        <button class="btn btn-success pull-right " id="btn-post" style="float: right !important;">Post</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="others">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <h5 class="m-t-30 m-b-10">Date</h5>
+                                        <div class="dropdown bootstrap-select">
+                                            <input class="form-control" type="date" id="dateFromOthers" />
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h5 class="m-t-30 m-b-10">Customer Group</h5>
+                                        <div class="dropdown bootstrap-select dropup">
+                                            <input class="form-control" type="text" id="branch2Others" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h5 class="m-t-30 m-b-10">Billing Code</h5>
+                                        <div class="dropdown bootstrap-select dropup">
+                                            <input class="form-control" type="text" id="billcode2Others" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <br />
+                            <br />
+                            <div class="row">
+                                <br />
+                                <div id="meterpane">
+                                    <div class="col-md-12">
+                                        <table id="others-details3" class="table table-bordered dataTable" role="grid">
+                                            <thead>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Serial</th>
+                                                    <th>Customer Group</th>
+                                                    <th>Billing Code</th>
+                                                    <th>Tenant</th>
+                                                    <th>Date</th>
+                                                    <th>Technician</th>
+                                                    <th>Meter(Current)</th>
+                                                    <th>Tenant Representative</th>
+                                                    <th>Site Status</th>
+                                                    <th>Method</th>
+                                                    <th>Remarks</th>
+                                                    <th>Attachment</th>
+                                                    <th>Acknowledgement</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.MeterReadingsWithOthers)
+                                                {
+                                                    <tr>
+                                                        <td>@item.Id</td>
+                                                        <td>@item.CardCode</td>
+                                                        <td>@item.CustomerGroup</td>
+                                                        <td>@item.Branch</td>
+                                                        <td>@item.Tenant</td>
+                                                        <td>@item.ScanDate</td>
+                                                        <td>@item.Technician</td>
+                                                        <td>@item.Meter</td>
+                                                        <td>@item.TenantRepresentative</td>
+                                                        <td>@item.Status</td>
+                                                        <td>@item.Method</td>
+                                                        <td>@item.Remarks</td>
+                                                        <td style="text-align:center">
+                                                            <button type="button" class="btn btn-info" data-docref="@item.Id"><i class=" fa fa-paperclip"></i></button>
+                                                        </td>
+                                                        <td style="text-align:center">
+                                                            <button type="button" class="btn btn-info" data-docsign="@item.Id"><i class=" fa fa-paperclip"></i></button>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                        <br />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="inactive">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Date</h5>
+                                        <div class="dropdown bootstrap-select">
+                                            <input class="form-control" type="date" id="dateFrom2" />
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Customer Group</h5>
+                                        <select class="form-control select2" style="width: 100%;" id="branch2">
+                                            @foreach (var item in Model.CustomerGroup2List)
+                                            {
+                                                <option value="@item.FieldName">@item.FieldName</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Billing Code</h5>
+                                        <select class="form-control select2" style="width: 100%;" id="billcode2">
+                                            @foreach (var item in Model.Billing2List)
+                                            {
+                                                <option value="@item.FieldName">@item.FieldName</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10">Pressure</h5>
+                                        <select class="form-control select2" style="width: 100%;" id="pressure2">
+                                            @foreach (var item in Model.Pressure2List)
+                                            {
+                                                <option value="@item.FieldName">@item.FieldName</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-1">
+                                        <h5 class="m-t-30 m-b-10" style="color:white">Filter</h5>
+                                        <div class="dropdown bootstrap-select dropup">
+                                            <button class="form-control btn-success" id="btnSearch2">Filter</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <h5 class="m-t-30 m-b-10" style="color:white">Clear</h5>
+                                        <div class="dropdown bootstrap-select dropup">
+                                            <button class="form-control btn-info" id="btnClear2">Clear</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <h5 class="m-t-30 m-b-10" style="color:white">Date To</h5>
+                                        @*<div class="dropdown bootstrap-select dropup">
+                <button class="form-control btn-success" id="btnGenerateReport2">GENERATE REPORT</button>
+            </div>*@
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown">
+                                                GENERATE REPORT
+                                                <span>&nbsp;</span>
+                                                <span class="caret"></span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="#" id="btnGenerateReport2"><i class=" fa fa-file-excel-o"></i> List of Meter Reading</a></li>
+                                                <li class="divider"></li>
+                                                <li><a href="#" id="btnGenerateMeter"><i class=" fa fa-file-text"></i> Meter Reading</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <br />
+                            <br />
+                            <div class="row">
+                                <br />
+                                <div id="meterpane">
+                                    <div class="col-md-12">
+                                        <table id="meter-details3" class="table table-bordered dataTable" role="grid">
+                                            <thead>
+                                                <tr>
+                                                    <th><input type="checkbox" class="checkPosted" id="checkall3" /></th>
+                                                    <th>Id</th>
+                                                    <th>SAP DocNumber</th>
+                                                    @*<th>DocEntry</th>*@
+                                                    <th>Serial</th>
+                                                    <th>Customer Group</th>
+                                                    <th>Billing Code</th>
+                                                    <th>Tenant</th>
+                                                    <th>Date</th>
+                                                    <th>Technician</th>
+                                                    <th>Meter(Current)</th>
+                                                   @* <th>ReadingType</th>*@
+                                                   @* <th>Method</th>*@
+                                                    <th>Tenant Representative</th>
+                                                    <th>Site Status</th>
+                                                    <th>Remarks</th>
+                                                    <th>Attachment</th>
+                                                    <th>Acknowledgement</th>
+                                                    @*<th></th>*@
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.MeterReadingsWithDocEntry)
+                                                {
+                                                <tr>
+                                                    <td style="text-align:center"><input type="checkbox" class="checkPosted" /></td>
+                                                    <td>@item.Id</td>
+                                                    <td>@item.DocNum</td>
+                                                    @*<td>@item.DocEntry</td>*@
+                                                    <td>@item.CardCode</td>
+                                                    <td>@item.CustomerGroup</td>
+                                                    <td>@item.Branch</td>
+                                                    <td>@item.Tenant</td>
+                                                    <td>@item.ScanDate</td>
+                                                    <td>@item.Technician</td>
+                                                    <td>@item.Meter</td>
+                                                    @*<td>@item.ReatingType</td>*@
+                                                    @*<td>@item.Method</td>*@
+                                                    <td>@item.TenantRepresentative</td>
+                                                    <td>@item.Status</td>
+                                                    <td>@item.Remarks</td>
+                                                    <td style="text-align:center">
+                                                        <button type="button" class="btn btn-info" data-docref="@item.Id"><i class=" fa fa-paperclip"></i></button>
+                                                    </td>
+                                                    <td style="text-align:center">
+                                                        <button type="button" class="btn btn-info" data-docsign="@item.Id"><i class=" fa fa-paperclip"></i></button>
+                                                    </td>
+                                                </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                        <br />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="container">
+    <div class="row">
+        <div id="reference-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 class="modal-title"><i class="fa fa-file"></i> Gas Meter</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-sm-1 control-label">Meter</label>
+                                        <div class="col-sm-3">
+                                            <input type="number" data-docentry="" class="form-control" id="metervalue">
+                                        </div>
+                                        <button type="button" class="btn btn-success" id="metersave">SUBMIT</button>
+                                    </div>
+                                    <div>
+                                        <img id="modal-pic" src="" style="max-width:100%; max-height:100%;" />
+                                    </div><br />
+                                    @*<label>Acknowledgement Receipt</label>
+                                        <div>
+                                            <img src="" />
+                                        </div><br />*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div id="meter-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            @*<div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">Meter</label>
+                                            <div class="col-sm-6">
+                                                <input type="number" data-docentry="" class="form-control" id="metervalue">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <button type="button" class="btn btn-success" id="metersave">SUBMIT</button>
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div id="history-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <table id="history" class="table table-bordered dataTable" role="grid">
+                                        <thead>
+                                            <tr>
+                                                <th>Id</th>
+                                                <th>Branch</th>
+                                                <th>Tenant</th>
+                                                <th>Date</th>
+                                                <th>Personnel</th>
+                                                <th>UoM</th>
+                                                <th>Meter(Current)</th>
+                                                <th>Previous</th>
+                                                <th>Method</th>
+                                                <th>Attachment</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @*@foreach (var item in Model.MeterReadings)
+                                                {
+                                                    <tr>
+                                                        <td hidden>@item.DocEntry</td>
+                                                        <td hidden>@item.CardCode</td>
+                                                        <td>@item.Branch</td>
+                                                        <td>@item.CardName</td>
+                                                        <td>@item.Meter</td>
+                                                        <td>@item.Pressure</td>
+                                                        <td>@item.Temperature</td>
+                                                        <td>@item.ScannedDate</td>
+                                                        <td>@item.Personnel</td>
+                                                    </tr>
+                                                }*@
+                                            @*@foreach (var item in Model.MeterReadings)
+                                                {
+                                                    <tr>
+                                                        <td>@item.DocEntry</td>
+                                                        <td>@item.Branch</td>
+                                                        <td>@item.Tenant</td>
+                                                        <td>@item.ScannedDate</td>
+                                                        <td>@item.Personnel</td>
+                                                        <td>@item.UoM</td>
+                                                        <td>@item.Meter</td>
+                                                        <td>@item.Method</td>
+                                                        <td>@item.Pressure</td>
+                                                            <td>@item.Temperature</td>
+                                                        <td style="text-align:center">
+                                                            <button type="button" class="btn btn-info" data-docref="@item.DocEntry"><i class=" fa fa-paperclip"></i></button>
+                                                        </td>
+                                                    </tr>
+                                                }*@
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div id="reference1-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 class="modal-title"><i class="fa fa-file"></i> Gas Meter</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+
+                                        <label>Acknowledgement Receipt</label>
+                                        <div>
+                                            <img id="sign-pic" src="" style="max-width:100%; max-height:100%;" src="" />
+                                        </div><br />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div id="post-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 class="modal-title"><i class="fa fa-file"></i> Gross Price:</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div>
+                                            @*<input type="text" class="form-control" id="postId" hidden>*@
+                                            <input type="number" class="form-control" id="txtPrice">
+                                        </div><br />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <button type="button" class="btn btn-info" id="btn-posting">Continue</button>
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+
+    <script>
+        $(function () {
+            $('.select2').select2()
+        });
+        var meterdetails2 = $('#meter-details2').DataTable({
+            'paging': false,
+            'lengthChange': true,
+            'searching': true,
+            'ordering': true,
+            'info': true,
+            'autoWidth': true,
+            'dom': 'Bfrtip',
+        });
+
+        var meterdetails3 = $('#meter-details3').DataTable({
+            'paging': false,
+            'lengthChange': true,
+            'searching': true,
+            'ordering': true,
+            'info': true,
+            'autoWidth': true,
+            'dom': 'Bfrtip',
+        });
+        var otherdetails1 = $('#others-details3').DataTable({
+            'paging': false,
+            'lengthChange': true,
+            'searching': true,
+            'ordering': true,
+            'info': true,
+            'autoWidth': true,
+            'dom': 'Bfrtip',
+        });
+
+        async function filterconsumption() {
+            var fieldName = $("#dateFrom").val();
+            var dateSelected = (fieldName == "" ? "" : moment(fieldName).format("YYYY-M-D"));
+            console.log(dateSelected);
+            var branch = $("#branch").val();
+            branch = (branch == "" ? branch : branch.replace("'", "''"));
+            var tenant = $("#billcode").val();
+            var pressure = $("#pressure").val();
+            $('#preloader-modal').modal('show');
+            $('#meter-details2').DataTable().rows().clear().draw();
+            await $.post('/MeterReading/FilterMeterReading', { asofdate: dateSelected, branch: branch, tenant: tenant, pressure: pressure }).done(result => {
+
+                if (result.MeterReadings.length > 0)
+                {
+                    for (var x in result.MeterReadings) {             
+                        $('#meter-details2').DataTable().row.add([
+                            '<td style="text-align:center"><input type="checkbox" class="fieldcheck" /></td>'
+                            , result.MeterReadings[x].Id
+                            , result.MeterReadings[x].Serial
+                            , result.MeterReadings[x].CustomerGroup
+                            , result.MeterReadings[x].Branch
+                            , result.MeterReadings[x].Tenant
+                            , result.MeterReadings[x].ScannedDate
+                            , result.MeterReadings[x].Technician
+                            , result.MeterReadings[x].Meter
+                            , result.MeterReadings[x].TenantRepresentative
+                            , result.MeterReadings[x].Status
+                            , result.MeterReadings[x].Method
+                            , result.MeterReadings[x].Remarks
+                            , '<button type="button" class="btn btn-info" data-docref="' + result.MeterReadings[x].Id + '" > <i class="fa fa-paperclip"></i></button>'
+                            , '<button type="button" class="btn btn-info" data-docsign="' + result.MeterReadings[x].Id + '"> <i class="fa fa-paperclip"></i></button>'
+                        ]).draw(false);
+                    }
+                    $('#preloader-modal').modal('hide');
+                }
+                else {
+                    toast_success({ title: 'No record found! Please try other dates.' });
+                    $('#preloader-modal').modal('hide');
+                }
+            });
+        }
+
+        async function filterPosted() {
+            var fieldName = $("#dateFrom2").val();
+            var dateSelected = (fieldName == "" ? "" : moment(fieldName).format("YYYY-M-D"));
+            console.log(dateSelected);
+            var branch = $("#branch2").val();
+            branch = (branch == "" ? branch : branch.replace("'", "''"));
+            var tenant = $("#billcode2").val();
+            var pressure = $("#pressure2").val();
+            $('#preloader-modal').modal('show');
+            $('#meter-details3').DataTable().rows().clear().draw();
+            await $.post('/MeterReading/FilterMeterDocEntry', { asofdate: dateSelected, branch: branch, tenant: tenant, pressure: pressure }).done(result => {
+
+                if (result.MeterReadings.length > 0) {
+                    for (var x in result.MeterReadings) {                   
+                        $('#meter-details3').DataTable().row.add([                             
+                            '<td style="text-align:center"><input type="checkbox" class="checkPosted" /></td>'
+                            , result.MeterReadings[x].Id
+                            , result.MeterReadings[x].DocNum
+                            //, result.MeterReadings[x].DocEntry
+                            , result.MeterReadings[x].CardCode
+                            , result.MeterReadings[x].CustomerGroup
+                            , result.MeterReadings[x].Branch
+                            , result.MeterReadings[x].Tenant
+                            , result.MeterReadings[x].ScannedDate
+                            , result.MeterReadings[x].Technician
+                            , result.MeterReadings[x].Meter
+                            , result.MeterReadings[x].TenantRepresentative
+                            , result.MeterReadings[x].Status
+                            , result.MeterReadings[x].Remarks
+                            , '<button type="button" class="btn btn-info" data-docref="' + result.MeterReadings[x].Id + '" > <i class="fa fa-paperclip"></i></button>'
+                            , '<button type="button" class="btn btn-info" data-docsign="' + result.MeterReadings[x].Id + '"> <i class="fa fa-paperclip"></i></button>'
+                        ]).draw(false);
+                    }
+                    $('#preloader-modal').modal('hide');
+                }
+                else {
+                    toast_success({ title: 'No record found! Please try other dates.' });
+                    $('#preloader-modal').modal('hide');
+                }
+            });
+        }
+
+        $(document).on('click', '#btnGenerateMeter1', function (e) {
+            var data = [];
+            //var meterdetails3 = $("#meter-details2").DataTable();
+            var strdoc = ""; var cnt = 1;
+            meterdetails2.rows().every(function (index, element) {
+                var node = $(this.node());
+                var this_row = $(this);
+                var checkbox = node.find('input[type="checkbox"]');
+                var Id = $.trim(node.find('td:eq(1)').html());
+                if (checkbox.prop("checked") == true) {
+                    data.push({
+                        DocEntry: Id,
+                    });
+                    if (cnt > 1) {
+                        strdoc += ",";
+                    }
+                    strdoc += Id;
+                    cnt++;
+                }
+            });
+
+            if (data.length > 0) {
+                console.log(strdoc);
+                window.open("/MeterReading/GenerateMeter?Data=" + encodeURIComponent(strdoc));
+            }
+            else {
+                Swal('Document Id', 'Please select/check one of the Document/s to be extract', 'warning');
+            }
+        });
+
+
+        $(document).on('click', '#btnGenerateReport2', function (e) {
+            var data = [];
+            var meterdetails3 = $("#meter-details3").DataTable();
+            var strdoc = ""; var cnt = 1;
+            meterdetails3.rows().every(function (index, element) {
+                var node = $(this.node());
+                var this_row = $(this);
+                var checkbox = node.find('input[type="checkbox"]');
+                var Id = $.trim(node.find('td:eq(2)').html());
+                if (checkbox.prop("checked") == true) {
+                    data.push({
+                        DocEntry: Id,
+                    });
+                    if (cnt > 1) {
+                        strdoc += ",";
+                    }
+                    strdoc += Id;
+                    cnt++;
+                }
+            });
+            console.log(data);
+            if (data.length > 0) {
+                console.log(strdoc);
+                var urlToSend = '/MeterReading/Export?Data=' + encodeURIComponent(strdoc);
+
+                console.log(urlToSend);
+                var req = new XMLHttpRequest();
+                req.open("GET", urlToSend, true);
+                req.responseType = "blob";
+                req.onload = function (event) {
+
+                    var blob = req.response;
+                    var fileName = 'MeterReadingReport.xlsx'; // req.getResponseHeader(itemcode + '_report.xlsx'); if you have the fileName header available
+                    var link = document.createElement('a');
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileName;
+                    link.click();
+                };
+                req.send();
+            }
+            else {
+                Swal('Document Id','Please select/check one of the Document/s to be extract', 'warning');
+            }
+            
+        });
+
+        $(document).on('click', '#btnGenerateMeter', function (e) {
+            var data = [];
+            var meterdetails3 = $("#meter-details3").DataTable();
+            var strdoc = ""; var cnt = 1;
+            meterdetails3.rows().every(function (index, element) {
+                var node = $(this.node());
+                var this_row = $(this);
+                var checkbox = node.find('input[type="checkbox"]');
+                var Id = $.trim(node.find('td:eq(1)').html());
+                if (checkbox.prop("checked") == true) {
+                    data.push({
+                        DocEntry: Id,
+                    });
+                    if (cnt > 1) {
+                        strdoc += ",";
+                    }
+                    strdoc += Id;
+                    cnt++;
+                }
+            });
+
+            console.log(data);
+            if (data.length > 0) {
+                console.log(strdoc);
+                var urlToSend = '/MeterReading/GenerateMeter?Data=' + encodeURIComponent(strdoc);
+                window.open("/MeterReading/GenerateMeter?Data=" + encodeURIComponent(strdoc));
+            }
+            else {
+                Swal('Document Id', 'Please select/check one of the Document/s to be extract', 'warning');
+            }
+        });
+
+        $("#checkall2").click(function () {
+            $('.fieldcheck').not(this).prop('checked', this.checked);
+        });
+
+        $("#checkall3").click(function () {
+            $('.checkPosted').not(this).prop('checked', this.checked);
+        });
+
+        $("#dateFrom").change(function () {
+            ////var fieldName = $("#dateFrom").val();
+            ////var dateSelected = moment(fieldName).format("DD/MM/YYYY");
+            ////var table = $('#meter-details2').DataTable();
+            ////table.column(6).search(dateSelected, true, false).draw();
+            //filterconsumption();
+
+        });
+
+        $("#dateFrom2").change(function () {
+            ////var fieldName = $("#dateFrom2").val();
+            ////var dateSelected = moment(fieldName).format("DD/MM/YYYY");
+            ////var table = $('#meter-details3').DataTable();
+            ////table.column(8).search(dateSelected, true, false).draw();
+            //filterPosted();
+        });
+
+        $("#dateFromOthers").change(function () {
+            var fieldName = $("#dateFromOthers").val();
+            var dateSelected = moment(fieldName).format("DD/MM/YYYY");
+            var table = $('#others-details3').DataTable();
+            table.column(5).search(dateSelected, true, false).draw();
+        });
+
+        $("#branch").change(function () {
+            var branch = $("#branch").val();
+            branch = (branch == "" ? branch : branch.replace("'", "''"));
+            ////var table = $('#meter-details2').DataTable();
+            ////table.column(3).search(fieldName, true, false).draw();
+            
+            var datefrom = $("#dateFrom").val();
+            var dateSelected = (datefrom == "" ? "" : moment(datefrom).format("YYYY-M-D"));
+            $("#billcode").html("");
+            $.post('/MeterReading/FilterField', { asofdate: dateSelected, basefield: "U_CustGrp", basevalue: branch, filterfield: "Notes" }).done(result => {
+                for (var x in result.FilterField)
+                {
+                    var newState = new Option(result.FilterField[x].FieldName, result.FilterField[x].FieldName, true, true);
+                    $("#billcode").append(newState);
+                }
+                $('#billcode').val(null).trigger('change');
+            });
+        });
+
+        $("#billcode").change(function () {
+            ////var fieldName = $("#billcode").val();
+            ////var table = $('#meter-details2').DataTable();
+            ////table.column(4).search(fieldName, true, false).draw();
+            //filterconsumption();
+        });
+
+        $("#branch2").change(function () {
+            var branch = $("#branch2").val();
+            branch = (branch == "" ? branch : branch.replace("'", "''"));
+            ////var table = $('#meter-details3').DataTable();
+            ////table.column(5).search(fieldName, true, false).draw();
+            
+            var datefrom = $("#dateFrom2").val();
+            var dateSelected = (datefrom == "" ? "" : moment(datefrom).format("YYYY-M-D"));
+            $("#billcode2").html("");
+            $.post('/MeterReading/FilterField2', { asofdate: dateSelected, basefield: "U_CustGrp", basevalue: branch, filterfield: "Notes" }).done(result => {
+                for (var x in result.FilterField) {
+                    var newState = new Option(result.FilterField[x].FieldName, result.FilterField[x].FieldName, true, true);
+                    $("#billcode2").append(newState);
+                }
+                $('#billcode2').val(null).trigger('change');
+            });
+        });
+
+        $("#billcode2").change(function () {
+            ////var fieldName = $("#billcode2").val();
+            ////var table = $('#meter-details3').DataTable();
+            ////table.column(6).search(fieldName, true, false).draw();
+            //filterPosted();
+        });
+
+        $("#branch2Others").change(function () {
+            var fieldName = $("#branch2Others").val();
+            var table = $('#others-details3').DataTable();
+            table.column(2).search(fieldName, true, false).draw();
+        });
+
+        $("#billcode2Others").change(function () {
+            var fieldName = $("#billcode2Others").val();
+            var table = $('#others-details3').DataTable();
+            table.column(3).search(fieldName, true, false).draw();
+        });
+
+        $(document).ready(function () {
+            //var meterlist = $('#meter-listing').DataTable({
+            //    'autoWidth': false,
+            //    'order': [[1, 'desc']]
+            //});
+
+            //var meterdetails1;
+            //var otherdetails1;
+            //var meterposteddetails;
+ 
+
+            //#region LOAD_TABLE 
+            //// TEMPORARY COMMENTED BY DENSO : 2022_08_18
+            ////Load of all Consumption
+            //$('#preloader-modal').modal('show');
+            //$.post("/MeterReading/MeterReadings").then(function (response) {
+            //    //meterdetails1.clear().draw();
+            //    //meterdetails1.destroy();
+
+            //    meterdetails1 = $('#meter-details2').DataTable({
+            //        'paging': false,
+            //        'lengthChange': true,
+            //        'searching': true,
+            //        'ordering': true,
+            //        'info': true,
+            //        'autoWidth': true,
+            //        'fixedColumns': true,
+            //        'dom': 'Bfrtip',
+            //        'data': response.MeterReadings,
+            //        'columns': [
+            //            {
+            //                'render': function (data, type, full, meta) {
+            //                    return '<center><input type="checkbox" class="fieldcheck" id="fieldcheckk" /></center>';
+            //                }
+            //            },
+            //            { 'data': 'Id' },
+            //            { 'data': 'CardCode' },
+            //            { 'data': 'CustomerGroup' },
+            //            { 'data': 'Branch' },
+            //            { 'data': 'Tenant' },
+            //            { 'data': 'ScannedDate' },
+            //            { 'data': 'Personnel' },
+            //            { 'data': 'Meter' },
+            //            { 'data': 'ReatingType' },
+            //            { 'data': 'Method' },
+            //            {
+            //                'render': function (val, type, row) {
+            //                    return '<center><button type="button" class="btn btn-info" data-docref="' + row['Id'] + '"><i class=" fa fa-paperclip"></i></button></center>';
+            //                }
+            //            },
+            //            {
+            //                'render': function (val, type, row) {
+            //                    return '<center><button type="button" class="btn btn-info" data-docsign="' + row['Id'] + '"><i class=" fa fa-paperclip"></i></button></center>';
+            //                }
+            //            }
+            //        ],
+            //    });
+            //    $('#preloader-modal').modal('hide');
+            //});
+
+            //$.post("/MeterReading/MeterReadingsOthers").then(function (response) {
+            //    otherdetails1 = $('#others-details3').DataTable({
+            //        'paging': true,
+            //        'lengthChange': true,
+            //        'searching': true,
+            //        'ordering': true,
+            //        'info': true,
+            //        'autoWidth': false,
+            //        'fixedColumns': true,
+            //        'dom': 'Bfrtip',
+            //        'data': response.MeterReadingsWithOthers,
+            //        'columns': [
+            //            { 'data': 'Id' },
+            //            { 'data': 'CardCode' },
+            //            { 'data': 'CustomerGroup' },
+            //            { 'data': 'Branch' },
+            //            { 'data': 'Tenant' },
+            //            { 'data': 'ScannedDate' },
+            //            { 'data': 'Personnel' },
+            //            { 'data': 'Meter' },
+            //            { 'data': 'ReatingType' },
+            //            { 'data': 'Method' },
+            //            {
+            //                'render': function (val, type, row) {
+            //                    return '<center><button type="button" class="btn btn-info" data-docref="' + row['Id'] + '"><i class=" fa fa-paperclip"></i></button></center>';
+            //                }
+            //            },
+            //            {
+            //                'render': function (val, type, row) {
+            //                    return '<center><button type="button" class="btn btn-info" data-docsign="' + row['Id'] + '"><i class=" fa fa-paperclip"></i></button></center>';
+            //                }
+            //            }
+            //        ],
+            //    });
+            //});
+
+
+            //$.post("/MeterReading/MeterReadingsPosted").then(function (response) {
+            //    meterposteddetails = $('#meter-details3').DataTable({
+            //        'paging': true,
+            //        'lengthChange': true,
+            //        'searching': true,
+            //        'ordering': true,
+            //        'info': true,
+            //        'autoWidth': true,
+            //        'fixedColumns': true,
+            //        'dom': 'Bfrtip',
+            //        'data': response.MeterReadingsWithDocEntry,
+            //        'columns': [
+            //            {
+            //                'render': function (data, type, full, meta) {
+            //                    return '<center><input type="checkbox" class="fieldcheck" id="checkPosted" /></center>';
+            //                }
+            //            },
+            //            { 'data': 'Id' },
+            //            { 'data': 'DocNum' },
+            //            { 'data': 'DocEntry' },
+            //            { 'data': 'CardCode' },
+            //            { 'data': 'CustomerGroup' },
+            //            { 'data': 'Branch' },
+            //            { 'data': 'Tenant' },
+            //            { 'data': 'ScannedDate' },
+            //            { 'data': 'Personnel' },
+            //            { 'data': 'Meter' },
+            //            { 'data': 'ReatingType' },
+            //            { 'data': 'Method' },
+            //            {
+            //                'render': function (val, type, row) {
+            //                    return '<center><button type="button" class="btn btn-info" data-docref="' + row['Id'] + '"><i class=" fa fa-paperclip"></i></button></center>';
+            //                }
+            //            },
+            //            {
+            //                'render': function (val, type, row) {
+            //                    return '<center><button type="button" class="btn btn-info" data-docsign="' + row['Id'] + '"><i class=" fa fa-paperclip"></i></button></center>';
+            //                }
+            //            }
+            //        ],
+            //    });
+            //});
+            //#endregion
+
+
+            $(document).on('click', 'button[data-docref]', function (e) {
+                var id = $(this).data('docref');
+                $('#reference-modal').modal('show');
+                $.post('/MeterReading/FindDetails', { id: id }).done(result => {
+                    $("#modal-pic").attr('src', result.ImgMeter);
+                    $("#metervalue").val(result.MeterDetails.Meter);
+                    $("#metervalue").data('docentry', id);
+                });
+            });
+
+            $(document).on('click', 'button[data-docsign]', function (e) {
+                var id = $(this).data('docsign');
+                var type = $(this).data('type2');
+                $('#reference1-modal').modal('show');
+                $.post('/MeterReading/FindDetailsSign', { id: id }).done(result => {
+                    $("#sign-pic").attr('src', result.AcknowledgementMeter);
+                });
+            });
+
+            $(document).on('click', '#btn-posting', function (e) {
+                var itemprice = $("#txtPrice").val();
+                var data = [];
+
+
+
+                //$("#meter-details2 tr:gt(0)").each(function () {
+                //    var this_row = $(this);
+                //    //var node = $(this.node());
+                //    var Idd = $.trim(this_row.find('td:eq(1)').html());
+                //    var checkbox = $.trim(this_row.find('td:eq(0) input[type=checkbox]').val());
+                //    console.log(checkbox);
+                //    if (checkbox == 'on') {
+                //        data.push({
+                //            PostId: Idd,
+                //        });
+                //    }
+
+
+                //});
+
+                //var meterdetails2 = $("#meter-details2").DataTable();
+                meterdetails2.rows().every(function (index, element) {
+                    var node = $(this.node());
+                    var this_row = $(this);
+                    var checkbox = node.find('input[type="checkbox"]');
+                    var Id = $.trim(node.find('td:eq(1)').html());
+                    if (checkbox.prop("checked") == true) {
+                        data.push({
+                            PostId: Id,
+                            //PostId: this.data()[1],
+                        });
+                    }
+
+                    //var this_row = $(this);
+                    //var Id = $.trim(this_row.find('td:eq(1)').html());
+                    //data.push({
+                    //    PostId: Id,
+                    //    Price: itemprice,
+                    //});
+                });
+                console.log(data);
+                Swal.fire({
+                    title: 'Are you sure you want to post this transaction?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.value) {
+                        $("#preloader-modal").modal('show');
+                        $.post('/MeterReading/GetIdForPosting',
+                            {
+                                Data: data,
+                                Price: itemprice,
+                            }).done(result => {
+                                if (result.includes("Error") == true || result.includes("Failed") == true) {
+                                    Swal.fire({
+                                        position: 'center',
+                                        icon: 'failed',
+                                        title: result,
+                                        showConfirmButton: false
+                                    })
+                                    $("#preloader-modal").modal('hide');
+                                    /*  console.log(result);*/
+                                    setTimeout(location.reload.bind(location), 2500);
+                                }
+                                else {
+                                    Swal.fire({
+                                        position: 'center',
+                                        icon: 'Success',
+                                        title: result,
+                                        showConfirmButton: false
+                                    })
+                                    $("#preloader-modal").modal('hide');
+                                    /*  console.log(result);*/
+                                    setTimeout(location.reload.bind(location), 2500);
+                                }
+                            }
+                        ).fail(function () {
+                            Swal.fire({
+                                position: 'center',
+                                icon: 'failed',
+                                title: result,
+                                showConfirmButton: false
+                            })
+                            $("#preloader-modal").modal('hide');
+                            /*  console.log(result);*/
+                            setTimeout(location.reload.bind(location), 2500);
+                        })
+                    } else {
+                        Swal.fire({ title: 'Action cancelled', showConfirmButton: false, timer: 1000 });
+                    }
+                });
+
+
+            });
+
+            $(document).on('click', '#btn-post', function (e) {
+                //var id = $(this).data('docpostid');
+                //console.log(id);
+                $('#post-modal').modal('show');
+                //$("#postidText").val(id);
+                //Swal.fire({
+                //    title: 'Are you sure you want to post this transaction?',
+                //    icon: 'warning',
+                //    showCancelButton: true,
+                //    confirmButtonColor: '#3085d6',
+                //    cancelButtonColor: '#d33',
+                //    confirmButtonText: 'Yes'
+                //}).then((result) => {
+                //    if (result.value) {
+                //        $.post('/MeterReading/GetIdForPosting',
+                //            {
+                //                PostId: id,
+                //            }).done(result => {
+                //                console.log(result);
+                //                if (!result.includes("Error")) {
+                //                    Swal.fire({
+                //                        position: 'center',
+                //                        icon: 'success',
+                //                        title: 'Successfully posted!',
+                //                        showConfirmButton: false
+                //                    })
+                //                    setTimeout(location.reload.bind(location), 1500);
+                //                }
+                //                else {
+                //                    Swal.fire({
+                //                        title: result,
+                //                        showConfirmButton: false,
+                //                        timer: 1000
+                //                    })
+                //                }
+                //            })
+                //    } else {
+                //        Swal.fire({ title: 'Action cancelled', showConfirmButton: false, timer: 1000 });
+                //    }
+                //});
+            });
+
+
+            //var historyy = $('#history').DataTable({
+            //    "columnDefs": [
+            //        {
+            //            "targets": [0],
+            //            "visible": false,
+            //        },
+            //        {
+            //            "targets": [1],
+            //            "visible": false
+            //        }
+            //    ],
+            //    'autoWidth': false,
+            //    'order': [[1, 'desc']]
+            //});
+
+
+            //$(document).on('click', 'button[data-dochistory]', function (e) {
+            //    var id = $(this).data('dochistory');
+            //    $('#history-modal').modal('show');
+            //    $.post('/MeterReading/FindHistory', { CardCode: id }).done(result => {
+            //        for (var x in result.MeterReadings) {
+            //            historyy.row.add([
+            //                '<td> ' + result.MeterReadings[x].DocEntry + ' </td>',
+            //                '<td> ' + result.MeterReadings[x].CardCode + ' </td>',
+            //                '<td>' + result.MeterReadings[x].Branch + '</td>',
+            //                '<td>' + result.MeterReadings[x].CardName + '</td>',
+            //                '<td>' + result.MeterReadings[x].Meter + '</td>',
+            //                '<td>' + result.MeterReadings[x].Temperature + '</td>',
+            //                '<td>' + result.MeterReadings[x].ScannedDate + '</td>',
+            //                '<td>' + result.MeterReadings[x].Personnel + '</td>'
+            //            ]).draw(false);
+            //        }
+            //    });
+            //});
+            $(document).on('click', '#metersave', function (e) {
+                var id = $("#metervalue").data('docentry');
+                var value = $("#metervalue").val();
+                $("#preloader-modal").modal('show');
+                $.post('/MeterReading/UpdateMeter', { DocEntry: id, MeterValue: value }).done(result => {
+                    if (result == "success") {
+                        toast_success({ title: 'Success! Meter successfully updated!' });
+                        $("#preloader-modal").modal('hide');
+                        setTimeout(location.reload.bind(location), 1500);
+                    }
+                    else {
+                        toast_error({
+                            title: 'Action Failed ' + result + ''
+                        });
+                    }
+                });
+            });
+
+
+            $(document).on('click', '#btnSearch', function (e) {
+                filterconsumption();                
+            });
+            $(document).on('click', '#btnClear', function (e) {
+                var datefrom = $("#dateFrom").val();
+                var dateSelected = (datefrom == "" ? "" : moment(datefrom).format("YYYY-M-D"));
+                $("#branch").html("");
+                $.post('/MeterReading/FilterField', { asofdate: dateSelected, basefield: "U_CustGrp", basevalue: "", filterfield: "U_CustGrp" }).done(result => {
+                    for (var x in result.FilterField) {
+                        var newState = new Option(result.FilterField[x].FieldName, result.FilterField[x].FieldName, true, true);
+                        $("#branch").append(newState);
+                    }
+                    $('#branch').val(null).trigger('change');
+                });
+                $("#billcode").html("");
+                $.post('/MeterReading/FilterField', { asofdate: dateSelected, basefield: "Notes", basevalue: "", filterfield: "Notes" }).done(result => {
+                    for (var x in result.FilterField) {
+                        var newState = new Option(result.FilterField[x].FieldName, result.FilterField[x].FieldName, true, true);
+                        $("#billcode").append(newState);
+                    }
+                    $('#billcode').val(null).trigger('change');
+                });
+               
+                $('#pressure').val(null).trigger('change');                
+            });
+
+            $(document).on('click', '#btnSearch2', function (e) {
+                filterPosted();
+            });
+            $(document).on('click', '#btnClear2', function (e) {
+                var datefrom = $("#dateFrom2").val();
+                var dateSelected = (datefrom == "" ? "" : moment(datefrom).format("YYYY-M-D"));
+                $("#branch2").html("");
+                $.post('/MeterReading/FilterField2', { asofdate: dateSelected, basefield: "U_CustGrp", basevalue: "", filterfield: "U_CustGrp" }).done(result => {
+                    for (var x in result.FilterField) {
+                        var newState = new Option(result.FilterField[x].FieldName, result.FilterField[x].FieldName, true, true);
+                        $("#branch2").append(newState);
+                    }
+                    $('#branch2').val(null).trigger('change');
+                });
+                $("#billcode2").html("");
+                $.post('/MeterReading/FilterField2', { asofdate: dateSelected, basefield: "Notes", basevalue: "", filterfield: "Notes" }).done(result => {
+                    for (var x in result.FilterField) {
+                        var newState = new Option(result.FilterField[x].FieldName, result.FilterField[x].FieldName, true, true);
+                        $("#billcode2").append(newState);
+                    }
+                    $('#billcode2').val(null).trigger('change');
+                });
+
+                $('#pressure2').val(null).trigger('change');
+            });
+
+            $('#DateRange').daterangepicker({
+                //autoUpdateInput: false,
+            });
+
+
+        });
+
+
+    </script>
+
+
+}

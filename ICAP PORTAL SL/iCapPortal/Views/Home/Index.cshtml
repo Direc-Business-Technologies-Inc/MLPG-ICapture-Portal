@@ -1,0 +1,424 @@
+﻿@model DomainLayer.ViewModels.ScheduledVisitViewModel
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>
+                <strong>DASHBOARD</strong>
+            </h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="box box-solid">
+                        <div class="box-header  with-border" style="background-color:#273643">
+                            <h1 class="box-title " style="color:white;">
+                                No. of Critical Tank
+                            </h1>
+                        </div>
+                        <div class="box-body" style="width:100%;">
+                            <h1 class="text-center">@Model.Synced</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    @*<div class="box box-solid">
+                    <div class="box-header  with-border" style="background-color:#273643">
+                        <h1 class="box-title " style="color:white;">
+                            No. of Pending Readings
+                        </h1>
+                    </div>
+                    <div class="box-body" style="width:100%;">
+                        <h1 class="text-center">@Model.Unsynced</h1>
+                    </div>
+                </div>*@
+                </div>
+                <div class="col-md-4">
+                    @*<div class="box box-solid">
+                    <div class="box-header  with-border" style="background-color:#273643">
+                        <h1 class="box-title " style="color:white;">
+                            Today Transaction Count
+                        </h1>
+                    </div>
+                    <div class="box-body" style="width:100%;">
+                        <h1 class="text-center">@Model.TransCount</h1>
+                    </div>
+                </div>*@
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-solid">
+                        <div class="box-header  with-border" style="background-color:#273643">
+                            <i class="fa fa-calendar-check-o" style="color:white"></i>
+                            <h1 class="box-title " style="color:white;">
+                                List Of Sites
+                            </h1>
+                        </div>
+                        <div class="box-body" style="display:inline-block;width:100%;">
+                            <div class="col-md-12">
+                                @using (Html.BeginForm("ExportData", "Home", FormMethod.Post))
+                                {
+                                    <button type="submit" class="btn btn-success pull-right" style="float: right !important;">Export</button>
+                                    @*<input type="submit" value="Export All" class="form-control success btn btn-success" id="btnExport"/>*@
+                                }
+                                <br />
+                                <br />
+                                <br />
+                                <table id="table-transact" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th>Branch</th>
+                                            <th style="text-align:center">TOTAL NO. OF TENANTS</th>
+                                            <th style="text-align:center">TRANSACTED</th>
+                                            <th style="text-align:center">CONSUMPTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @*@foreach (var item in Model.AllListOfSites)
+                                    {
+                                        <tr>
+                                            <td>@item.Branch</td>
+                                            <td style="text-align:center">@item.NoOfTenants</td>
+                                            <td style="text-align:center">@item.Transacted</td>
+                                            <td style="text-align:center">@item.Consumptions</td>
+                                        </tr>
+                                    }*@
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            @*<div class="row">
+                <div class="col-md-12">
+                    <div class="box box-solid">
+                        <div class="box-header  with-border" style="background-color:#273643">
+                            <i class="fa fa-calendar-check-o" style="color:white"></i>
+                            <h1 class="box-title " style="color:white;">
+                                Critical Tanks
+                            </h1>
+                        </div>
+                        <div class="box-body" style="display:inline-block;width:100%;">
+                            <div class="col-md-12">
+                                <br />
+                                <br />
+                                <table id="table-critical" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th>Store Code</th>
+                                            <th>Store</th>
+                                            <th>Tank</th>
+                                            <th>Last Read Date</th>
+                                            <th>Reading</th>                                     
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                          
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+            
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-solid">
+                        <div class="box-header  with-border" style="background-color:#273643">
+                            <i class="fa fa-calendar-check-o" style="color:white"></i>
+                            <h1 class="box-title " style="color:white;">
+                                SCHEDULED VISITS
+                            </h1>
+                        </div>
+                        <div class="box-body" style="display:inline-block;width:100%;">
+                            <div class="col-md-12">
+                                <br />
+                                <div class="row">
+                                    <div class="col-md-4">
+
+                                        <label>Schedule Type:</label>
+                                        <select class="form-control select2" id="cbschedtype">
+                                            <option value="Gas Tank">Gas Tank</option>
+                                            <option value="Gas Meter">Gas Meter</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>Status:</label>
+                                        <select class="form-control select2" id="cbstatus">
+                                            <option value="Done">Done</option>
+                                            <option value="Pending">Pending</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-md-3" style="padding-left:5px;">
+                                        <button type="button" class="btn btn-success" id="btnsearch"><i class=" fa fa-search"></i> Search</button>
+                                        <button type="button" class="btn btn-info" id="btnreset"><i class=" fa fa-repeat"></i> Reset</button>
+                                    </div>
+                                </div>
+                                <br />
+                                <table id="table-visit" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th>Store Code</th>
+                                            <th>Description</th>
+                                            <td>Branch</td>
+                                            <td>Tenant</td>
+                                            <th>SchedType</th>
+                                            <th>Technician</th>
+                                            <th>Schedule</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @*@foreach (var item in Model.TechSchedules)
+                                    {
+                                        <tr>
+                                            <td>@item.StoreCode</td>
+                                            <td>@item.Description</td>
+                                            <td>@item.ForeignName</td>
+                                            <td>@item.Tenant</td>
+                                            <td>@item.SchedType</td>
+                                            <td>@item.Technician</td>
+                                            <td>@item.SchedDate</td>
+                                            <td>@item.Status</td>
+                                        </tr>
+                                    }*@
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+<div class="container">
+    <div class="row">
+        <div id="reference-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="preview-content-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" style="background-color:white">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" class="close" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid-full">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <label><h4><b>Gas Meter</b></h4></label>
+                                    <div>
+                                        <img id="modal-pic" src="" style="max-width:100%; max-height:100%;" />
+                                    </div><br />
+                                    @*<label>Acknowledgement Receipt</label>
+                                        <div>
+                                            <img src="" />
+                                        </div><br />*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+
+    <script>
+
+        $(document).ready(function () {
+            //var tablevisit = $('#table-visit').DataTable({
+            //    'paging': true,
+            //    'lengthChange': true,
+            //    'searching': true,
+            //    'ordering': true,
+            //    'info': true,
+            //    'autoWidth': false
+            //});
+
+            //var tabletransact = $('#table-transact').DataTable({
+            //    'paging': true,
+            //    'lengthChange': true,
+            //    'searching': true,
+            //    'ordering': true,
+            //    'info': true,
+            //    'autoWidth': false
+            //});
+
+            //var tablecritical = $('#table-critical').DataTable({
+            //    'paging': true,
+            //    'lengthChange': true,
+            //    'searching': true,
+            //    'ordering': true,
+            //    'info': true,
+            //    'autoWidth': false
+            //});
+
+            //Load of all sites
+            $.post("/Home/GetAllSites").then(function (response) {
+                //tabletransact.clear().draw();
+                //tabletransact.destroy();
+                var tabletransact = $('#table-transact').DataTable({
+                    'paging': true,
+                    'lengthChange': true,
+                    'searching': true,
+                    'ordering': true,
+                    'order': [[0, 'desc']],
+                    'info': true,
+                    'autoWidth': false,
+                    'fixedColumns': true,
+                    'dom': 'Bfrtip',
+                    'data': response.AllListOfSites,
+                    'columns': [
+                        { 'data': 'Branch' },
+                        { 'data': 'Transacted' },
+                        { 'data': 'NoOfTenants' },
+                        { 'data': 'Consumptions' },
+                    ],
+                });
+
+            });
+
+            //// TEMPORARY DISABLE PER TRICE 2022-08-17
+            ////Load of all critical tanks
+            //$.post("/Home/GetCriticalTankss").then(function (response) {
+            //    //tablecritical.clear().draw();
+            //    //tablecritical.destroy();
+            //    var tablecritical = $('#table-critical').DataTable({
+            //        'paging': true,
+            //        'lengthChange': true,
+            //        'searching': true,
+            //        'ordering': true,
+            //        'order': [[0, 'desc']],
+            //        'info': true,
+            //        'autoWidth': false,
+            //        'fixedColumns': true,
+            //        'dom': 'Bfrtip',
+            //        'data': response.CriticalTanks,
+            //        'columns': [
+            //            { 'data': 'CardName' },
+            //            { 'data': 'CardCode' },
+            //            { 'data': 'Serial' },
+            //            { 'data': 'ReadDate' },
+            //            { 'data': 'Reading' }
+
+            //        ],
+            //    });
+            //});
+
+            $.post("/Home/TechSchedules").then(function (response) {
+                //tablevisit.clear().draw();
+                //tablevisit.destroy();
+                var tablevisit = $('#table-visit').DataTable({
+                    'paging': true,
+                    'lengthChange': true,
+                    'searching': true,
+                    'ordering': true,
+                    'order': [[0, 'desc']],
+                    'info': true,
+                    'autoWidth': false,
+                    'fixedColumns': true,
+                    'dom': 'Bfrtip',
+                    'data': response.TechSchedules,
+                    'columns': [
+                        { 'data': 'StoreCode' },
+                        { 'data': 'Description' },
+                        { 'data': 'ForeignName' },
+                        { 'data': 'Tenant' },
+                        { 'data': 'SchedType' },
+                        { 'data': 'Technician' },
+                        { 'data': 'SchedDate' },
+                        { 'data': 'Status' }
+                    ],
+                });
+            });
+
+        //});
+
+        //    $(document).ready(function () {
+            $(document).on('click', 'button[data-docentry]', function (e) {
+                var id = $(this).data('docentry');
+                console.log(id);
+                $('#reference-modal').modal('show');
+                $.post('/Home/FindReference', { id: id }).done(result => {
+                    $("#modal-pic").attr('src', result.ImgMeter);
+                });
+            }).on('click', '#btnsearch', function (e) {
+                var SchedType = $('#cbschedtype').val();
+                var Status = $('#cbstatus').val();
+                $('#preloader-modal').modal('toggle');
+                //tablevisit.clear().draw();
+                $.post('/Home/GetSchedules', { SchedType: SchedType, Status: Status }).done(result => {
+
+                    for (var x in result.TechSchedules) {
+                        tablevisit.row.add([
+                            result.TechSchedules[x].StoreCode,
+                            result.TechSchedules[x].Description,
+                            result.TechSchedules[x].ForeignName,
+                            result.TechSchedules[x].Tenant,
+                            result.TechSchedules[x].SchedType,
+                            result.TechSchedules[x].Technician,
+                            result.TechSchedules[x].SchedDate,
+                            result.TechSchedules[x].Status,
+
+                        ]).draw(false);
+                    }
+                    $('#preloader-modal').modal('hide');
+                });
+
+
+            }).on('click', '#btnreset', function (e) {
+                $('#preloader-modal').modal('toggle');
+                tablevisit.clear().draw();
+                $.post('/Home/ResetSchedules', { }).done(result => {
+                    for (var x in result.TechSchedules) {
+                        tablevisit.row.add([
+                            result.TechSchedules[x].StoreCode,
+                            result.TechSchedules[x].Description,
+                            result.TechSchedules[x].ForeignName,
+                            result.TechSchedules[x].Tenant,
+                            result.TechSchedules[x].SchedType,
+                            result.TechSchedules[x].Technician,
+                            result.TechSchedules[x].SchedDate,
+                            result.TechSchedules[x].Status,
+
+                        ]).draw(false);
+                    }
+                    $('#preloader-modal').modal('hide');
+                });
+
+
+            });
+
+            $("#cookiemoto").click(function () {
+                $.post('/Home/CreateCookie').done(result => {
+                    console.log(result);
+
+                });
+            });
+
+            console.log("@Session["iCAPUser"]");
+
+        });
+    </script>
+}

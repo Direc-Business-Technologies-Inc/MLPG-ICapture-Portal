@@ -1,0 +1,505 @@
+﻿@model DomainLayer.ViewModels.QrCodePrintingViewModel
+
+@{
+    ViewBag.Title = "Qr Code Printing";
+}
+<section class="content">
+    <div class="row">
+        <div class="col-md-7">
+            <div class="box box-solid">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-qrcode" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            QR Code Printing
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body" style="width:100%;">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs" id="mytab" role="tablist">
+                            <li class="nav-item active">
+                                <a class="nav-link active" id="active-tab" data-toggle="tab" href="#active" role="tab"
+                                   aria-controls="active" aria-selected="true">Gas Meter</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="inactive-tab" data-toggle="tab" href="#inactive" role="tab"
+                                   aria-controls="inactive" aria-selected="false">List Of Warehouses</a>
+                            </li>
+                        </ul>
+                        <br />
+
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="active">
+                                <table id="table-list" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th hidden>CardCode</th>
+                                            <th></th>
+                                            <th>Store</th>
+                                            <th>Group</th>
+                                            <th>Tenant</th>
+                                            <th>Serial</th>
+                                            <th hidden>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.QRCodeList)
+                                        {
+                                            <tr>
+                                                <td hidden>@item.CardCode</td>
+                                                <td style="text-align:center"><input class="checker" style="align-content:center" id="checker" data-branch="@item.BranchCode" data-tenant="@item.Tenant" type="checkbox" /></td>
+                                                <td>@item.Branch</td>
+                                                <td>@item.CustomerGroup</td>
+                                                <td>@item.Tenant</td>
+                                                <td>@item.Serial</td>
+                                                @*<td>@item.Pressure</td>*@
+                                                <td style="text-align:center" hidden>
+                                                    <button type="button" id="btneye" class="btn btn-info" data-cardcode="@item.CardCode" data-checker=""><i class=" fa fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <div class="row">
+                                    <button class="btn btn-info btn-save pull-right btn-lg" style="width:150px" id="print">PRINT</button>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="inactive">
+                                <table id="table-warehouse" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>Warehouse Code</th>
+                                            <th>Warehouse Name</th>
+                                            <th>Serial</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.WarehouseList)
+                                        {
+                                            <tr>
+                                                <td style="text-align:center"><input class="checker" style="align-content:center" id="warehouseChecker" data-id="@item.Serial" data-cardname="@item.WarehouseName" type="checkbox" /></td>
+                                                <td>@item.WarehouseCode</td>
+                                                <td>@item.WarehouseName</td>
+                                                <td>@item.Serial</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <div class="row">
+                                    <button class="btn btn-info btn-save pull-right btn-lg" style="width:150px" id="printWarehouse">PRINT</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="box box-solid">
+                <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                    <div class="col-md-6">
+                        <i class="fa fa-print" style="color:white"></i>
+                        <h1 class="box-title" style="color:white;">
+                            Printer Properties
+                        </h1>
+                    </div>
+                </div>
+                <div class="box-body" style="width:100%;">
+
+                    <div class="row">
+                        <div class="col-md-10">
+                            <select class="form-control" id="select-printer" style="width: 70%;">
+                                @foreach (var item in Model.PrinterList)
+                                {
+                                    <option>@item.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-info pull-right btn-sm" id="selectprinter">ADD PRINTER</button>
+                        </div>
+                    </div><br /><br />
+                    <table id="table-printer" class="table table-bordered dataTable" role="grid"
+                           aria-describedby="example1_info">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Printer Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+
+            </div>
+        </div>
+
+        @*<div class="col-md-12">
+                <div class="box box-solid">
+                    <div class="box-header with-border" style="background-color:#273643;vertical-align:middle">
+                        <div class="col-md-6">
+                            <i class="fa fa-qrcode" style="color:white"></i>
+                            <h1 class="box-title" style="color:white;">
+                                QR Code Printing
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="box-body" style="width:100%;">
+                        <div class="row">
+                            <div class="col-md-7">
+                                <h3>LIST OF DOCUMENTS</h3>
+                                <table id="table-list" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th hidden>CardCode</th>
+                                            <th></th>
+                                            <th>Store</th>
+                                            <th>Tenant</th>
+                                            <th hidden>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.QRCodeList)
+                                        {
+                                            <tr>
+                                                <td hidden>@item.CardCode</td>
+                                                <td style="text-align:center"><input class="checker" style="align-content:center" id="checker" data-id="@item.CardCode" data-cardname="@item.CardName" type="checkbox" /></td>
+                                                <td>@item.Branch</td>
+                                                <td>@item.CardName</td>
+                                                <td style="text-align:center" hidden>
+                                                    <button type="button" id="btneye" class="btn btn-info" data-cardcode="@item.CardCode" data-checker=""><i class=" fa fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <div class="row">
+                                    <button class="btn btn-info btn-save pull-right btn-lg" style="width:150px" id="print">PRINT</button>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <h3>PRINTER PROPERTIES</h3>
+                                <div class="row">
+                                    <div class="col-md-10">
+                                        <select class="form-control" id="select-printer" style="width: 70%;">
+                                            @foreach (var item in Model.PrinterList)
+                                            {
+                                                <option>@item.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-info pull-right btn-sm" id="selectprinter">ADD PRINTER</button>
+                                    </div>
+                                </div><br /><br />
+                                <table id="table-printer" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>Printer Name</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-7">
+                                <h3>LIST OF Warehouse</h3>
+                                <table id="table-warehouse" class="table table-bordered dataTable" role="grid"
+                                       aria-describedby="example1_info">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>Warehouse Code</th>
+                                            <th>Warehouse Name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.WarehouseList)
+                                        {
+                                            <tr>
+                                                <td style="text-align:center"><input class="checker" style="align-content:center" id="warehouseChecker" data-id="@item.WarehouseCode" data-cardname="@item.WarehouseName" type="checkbox" /></td>
+                                                <td>@item.WarehouseCode</td>
+                                                <td>@item.WarehouseName</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <div class="row">
+                                    <button class="btn btn-info btn-save pull-right btn-lg" style="width:150px" id="printWarehouse">PRINT</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+    </div>
+</section>
+@section Scripts{
+
+    <script>
+        function getDateFormatted(date) {
+            return date.getDate() + "/" + date.getMonth() + "/" + date.getFullYear();
+        }
+
+        $(document).ready(function () {
+            //$('.dataTable').DataTable({
+            //    'paging': true,
+            //    'lengthChange': true,
+            //    'searching': true,
+            //    'ordering': true,
+            //    'info': true,
+            //    'autoWidth': false,
+            //    'select': true
+            //});
+
+            var doclist = $('#table-list').DataTable({
+                'columnDefs': [
+                    {
+                        'targets': 0,
+                        'checkboxes': {
+                            'selectRow': true
+                        }
+                    }
+                ],
+                'select': {
+                    'style': 'multi'
+                },
+                'autoWidth': false,
+                'select': true,
+                'order': [[1, 'desc']]
+            });
+            var whsList = $('#table-warehouse').DataTable({
+                'columnDefs': [
+                    {
+                        'targets': 0,
+                        'checkboxes': {
+                            'selectRow': true
+                        }
+                    }
+                ],
+                'select': {
+                    'style': 'multi'
+                },
+                'autoWidth': false,
+                'select': true,
+                'order': [[1, 'desc']]
+            });
+
+            var printerlist = $('#table-printer').DataTable({
+                'columnDefs': [
+                    {
+                        'targets': 0,
+                        'checkboxes': {
+                            'selectRow': true
+                        }
+                    }
+                ],
+                'select': {
+                    'style': 'multi'
+                },
+                'autoWidth': false,
+                'order': [[1, 'desc']]
+            });
+
+            GetHiddenFields();
+
+            $('.checker').on('click', function () {
+                var id = $(this).data('id');
+                console.log(id);
+                if ($(this).prop("checked") == true) {
+                    var ir = $(this).closest('tr').find("#btneye");
+                    ir.data('checker', id);
+                } else {
+                    var ir = $(this).closest('tr').find("#btneye");
+                    ir.data('checker', '');
+                }
+            });
+
+            $('#selectprinter').on('click', function () {
+                var printer = $('#select-printer').val();
+                printerlist.row.add([
+                    '<input type="radio" />',
+                    printer,
+                    '<button class="btn btn-danger col-sm" data-printer="' + printer + '" id="deleteprinter" data-value="true"><i class="fa fa-trash"></i></button>'
+                ]).draw(false);
+            });
+
+            $(document).on('click', '#deleteprinter', function (e) {
+                printerlist.row($(this).parents('tr')).remove().draw();
+            });
+
+            $('#print').on('click', function () {
+
+                var sample = $(doclist.rows({
+                    selected: true
+                }).$('input[type="checkbox"]').map(function () {
+                    return $(this).prop("checked") ? $(this).closest('tr').find('#checker') : null;
+                }));
+
+                serials_Arr = [];
+                $.each(sample, function (index, value) {
+                    serials_Arr.push({
+                        Branch: value.data('branch'),
+                        Tenant: value.data('tenant')
+                    });
+                });
+
+                var printer = $(printerlist.rows({
+                    selected: true
+                }).$('input[type="radio"]').map(function () {
+                    console.log($(this).prop("checked"));
+                    return $(this).prop("checked") ? $(this).closest('tr').find("td:eq(1)").text() : null;
+                }));
+
+                if (sample.length === 0) {
+
+                    Swal.fire({
+                        title: "Please select a document to be printed.",
+                        showConfirmButton: false,
+                        timer: 1500
+                    })
+                }
+                else if (printer.length === 0) {
+                    Swal.fire({
+                        title: "Please select a printer.",
+                        showConfirmButton: false,
+                        timer: 1500
+                    })
+                }
+                else {
+                    $('#preloader-modal').modal('show');
+                    $.post('/QRCodePrinting/Printx', { Serials: serials_Arr, PrinterName: printer[0] }).done(result => {
+                        if (result =="success") {
+                            //toast_success({ title: 'Print Success' });
+                            Swal.fire({
+                                title: "Print Success",
+                                icon: "success",
+                                timer: 1500,
+                                showConfirmButton: false
+                            })
+                            $('#preloader-modal').modal('hide');
+                            //window.open('/QRCodePrinting/GetReportBp', "_blank");
+                            setTimeout(location.reload.bind(location), 2000);
+                            window.open('@Url.Action("GetReportBp", "QRCodePrinting")', "_blank");
+                        }
+                        else {
+                            toast_error({ title: result });
+                        }
+                    })
+                    //Swal.fire({
+                    //    title: "PRINTING DOCUMENT",
+                    //    showConfirmButton: false,
+                    //    timer: 1500
+                    //})
+                }
+
+            });
+
+
+
+            $('#printWarehouse').on('click', function () {
+
+                var sample = $(whsList.rows({
+                    selected: true
+                }).$('input[type="checkbox"]').map(function () {
+                    return $(this).prop("checked") ? $(this).closest('tr').find('#warehouseChecker') : null;
+                }));
+
+                serials_Arr = [];
+                $.each(sample, function (index, value) {
+                    serials_Arr.push({
+                        Branch: value.data('id'),
+                        Tenant: value.data('cardname')
+                    });
+                });
+
+                var printer = $(printerlist.rows({
+                    selected: true
+                }).$('input[type="radio"]').map(function () {
+                    console.log($(this).prop("checked"));
+                    return $(this).prop("checked") ? $(this).closest('tr').find("td:eq(1)").text() : null;
+                }));
+
+                if (sample.length === 0) {
+
+                    Swal.fire({
+                        title: "Please select a document to be printed.",
+                        showConfirmButton: false,
+                        timer: 1500
+                    })
+                }
+                else if (printer.length === 0) {
+                    Swal.fire({
+                        title: "Please select a printer.",
+                        showConfirmButton: false,
+                        timer: 1500
+                    })
+                }
+                else {
+                    $('#preloader-modal').modal('toggle');
+                    $.post('/QRCodePrinting/PrintWarehouse', { Serials: serials_Arr, PrinterName: printer[0] }).done(result => {
+                        if (result == "success") {
+                            //toast_success({ title: 'Print Success' });
+                            Swal.fire({
+                                title: "Print Success",
+                                icon: "success",
+                                timer: 1500,
+                                showConfirmButton: false
+                            })
+                            setTimeout(location.reload.bind(location), 2000);
+                            //window.open('/QRCodePrinting/GetReportWarehouse', "_blank");
+                            window.open('@Url.Action("GetReportWarehouse", "QRCodePrinting")', "_blank");
+
+                        }
+                        else {
+                            toast_error({ title: result });
+                        }
+                    })
+                    //Swal.fire({
+                    //    title: "PRINTING DOCUMENT",
+                    //    showConfirmButton: false,
+                    //    timer: 1500
+                    //})
+                }
+
+            });
+        });
+
+    </script>
+
+    <script>
+        function GetHiddenFields() {
+            //var hiddenfields = $('input:hidden')
+
+            $('input:visible').each(function () {
+
+                if ($(this).is('[readonly="readonly"]')) {
+
+                }
+                else {
+
+                    $(this).prop('required', true);
+                }
+            });
+
+            $(".hiddenDiv :input").prop('required', null);
+            //$('input:hidden').each(function () {
+            //    $(this).prop('required', false);
+            //});
+        }
+    </script>
+}
